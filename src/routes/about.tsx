@@ -1,12 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useCallback, useEffect } from "react";
-import { Sparkles, Users, Award, Flame, Heart, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight } from "lucide-react";
+import { Sparkles, Users, Award, Flame, Heart, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Trophy, Tv } from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import heroImg from "@/assets/hero.jpg";
 import marcostra from "@/assets/marcostra.jpeg";
 import { staff, type StaffRole } from "@/components/dance/data";
 import { getYouTubeVideos } from "@/lib/youtube";
 import { YouTubeSection } from "@/components/dance/YouTubeSection";
+
+const creditsList = [
+  { event: "Irama", detail: "Concerto Stadio San Siro (Milano)" },
+  { event: "Clara", detail: "Tour Live & Videoclip musicali" },
+  { event: "Benji e Fede", detail: "Videoclip musicali ufficiali" },
+  { event: "Opening Act Star Internazionali", detail: "El Alfa, Beele, Nicky Jam, Gente de Zona, Anuel" },
+  { event: "RTL 102.5 Summer Hits", detail: "Arena di Verona" },
+  { event: "Produzioni Sky & Mediaset", detail: "Show televisivi e corpi di ballo" },
+];
 
 export const Route = createFileRoute("/about")({
   loader: async () => {
@@ -122,24 +131,53 @@ function AboutPage() {
       {/* Story & Vision */}
       <section className="grain-fade py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-5">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
             <div>
               <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">La nostra storia</span>
               <h2 className="display-title mt-4 text-4xl sm:text-5xl">Dalla passione alla realtà</h2>
               <div className="mt-6 space-y-4 text-base text-muted-foreground leading-relaxed">
                 <p>
-                  MS Dance Factory nasce dal sogno e dalla dedizione di <strong>Marco Stra</strong>: dare alla danza urbana
-                  uno spazio autentico che unisse la qualità tecnica delle migliori accademie alla pura vibrazione
-                  della strada e della cultura street.
+                  <strong>MS Dance Factory</strong> nasce da un sogno e dalla determinazione del suo fondatore e direttore artistico{" "}
+                  <strong>Marco Stra</strong>: creare un luogo in cui la danza non fosse soltanto formazione, ma anche espressione, condivisione e opportunità.
                 </p>
                 <p>
-                  Partiti con un nucleo affiatato di allievi e docenti appassionati, oggi siamo una realtà di riferimento
-                  a Milano e nell'hinterland, punto d'incontro per ballerini di ogni età e livello — da chi muove i primi
-                  passi fino ai componenti delle nostre crew competitive.
+                  Un progetto nato dalla passione per la danza urbana, con l'obiettivo di unire la preparazione tecnica delle migliori accademie all'energia, alla libertà e all'autenticità della cultura street.
                 </p>
                 <p>
-                  Ogni giorno nelle nostre sale respiriamo rispetto, dedizione, sudore e tanta musica. Qui nessuno è un
-                  semplice numero: ogni allievo trova la propria identità espressiva.
+                  Da un piccolo gruppo di allievi e insegnanti accomunati dalla stessa passione, MS Dance Factory è cresciuta fino a diventare una realtà di riferimento nel panorama della danza a Milano, accogliendo ogni anno centinaia di ballerini di tutte le età e livelli.
+                </p>
+
+                <div className="border-l-2 border-primary/70 pl-4 py-1 my-2">
+                  <p className="text-lg font-semibold text-foreground italic">
+                    Ma MS Dance Factory è molto più di una scuola di danza.
+                  </p>
+                </div>
+
+                <p>
+                  È un luogo in cui il talento viene coltivato, valorizzato e accompagnato verso il mondo professionale. Attraverso la formazione, i percorsi accademici, le audizioni e le collaborazioni con importanti produzioni artistiche, offriamo ai nostri ballerini opportunità concrete di crescita e di lavoro.
+                </p>
+                <p>
+                  Concerti, programmi televisivi, videoclip musicali, eventi internazionali, sfilate di moda e spettacoli dal vivo: esperienze che permettono ai nostri talenti di trasformare la passione in professione, condividendo il palco con grandi artisti e importanti brand.
+                </p>
+
+                <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 my-3">
+                  <p className="text-xs font-bold tracking-widest text-primary uppercase">
+                    La nostra filosofia è semplice:
+                  </p>
+                  <p className="display-title text-xl sm:text-2xl text-foreground mt-1 tracking-wide">
+                    FROM DANCER TO PERFORMER
+                  </p>
+                </div>
+
+                <p>
+                  Crediamo che ogni ballerino abbia un potenziale da esprimere e che il nostro compito sia fornirgli gli strumenti, la fiducia e le occasioni per farlo emergere.
+                </p>
+                <p>
+                  Ogni giorno, nelle nostre sale, costruiamo molto più di semplici coreografie: formiamo artisti, creiamo legami e trasformiamo sogni in possibilità concrete.
+                </p>
+
+                <p className="text-foreground font-medium pt-2">
+                  Perché MS Dance Factory non è soltanto un posto in cui imparare a ballare. È un posto in cui crescere, distinguersi e costruire il proprio futuro.
                 </p>
               </div>
 
@@ -163,7 +201,7 @@ function AboutPage() {
               </div>
             </div>
 
-            <div className="relative">
+            <div className="relative lg:sticky lg:top-28">
               <div className="overflow-hidden rounded-2xl border border-border bg-card">
                 <img
                   src={marcostra}
@@ -181,6 +219,64 @@ function AboutPage() {
                   </p>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Esperienze Professionali & Crediti */}
+      <section className="border-t border-border py-20 sm:py-28 bg-card/30">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
+                Esperienze Professionali
+              </span>
+              <h2 className="display-title mt-2 text-4xl sm:text-5xl">
+                Esperienze che hanno segnato il percorso
+              </h2>
+              <p className="mt-3 max-w-xl text-sm text-muted-foreground">
+                Durante l'anno gli allievi e i performer MSDF partecipano attivamente a produzioni e progetti reali al fianco di star nazionali e internazionali.
+                Esperienze sul palco che trasformano la passione in professione.
+              </p>
+            </div>
+            <div className="flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs text-muted-foreground">
+              <Tv className="h-4 w-4 text-primary" />
+              <span>TV • Live Show • Videoclip • Arena</span>
+            </div>
+          </div>
+
+          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {creditsList.map((item) => (
+              <div
+                key={item.event}
+                className="group rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/60 hover:shadow-lg"
+              >
+                <Trophy className="h-5 w-5 text-primary" />
+                <h3 className="display-title text-2xl mt-3 group-hover:text-primary transition-colors">
+                  {item.event}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Final Show Highlight */}
+          <div className="mt-10 rounded-2xl border border-border bg-gradient-to-r from-card via-card/90 to-primary/10 p-8">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div>
+                <span className="text-xs font-bold tracking-widest text-primary uppercase">Appuntamento Annuale</span>
+                <h3 className="display-title text-3xl mt-1">Final Show Professionale</h3>
+                <p className="mt-2 text-sm text-muted-foreground max-w-2xl">
+                  Ogni anno gli allievi salgono sul palco per una grande produzione teatrale con scenografie, luci, regia audio di livello assoluto
+                  davanti a migliaia di spettatori. Un traguardo indimenticabile che celebra il talento e segna l'avvio della carriera.
+                </p>
+              </div>
+              <span className="rounded-full bg-primary/20 border border-primary/40 px-5 py-2 text-xs font-bold text-primary uppercase tracking-widest shrink-0">
+                Live on Stage
+              </span>
             </div>
           </div>
         </div>

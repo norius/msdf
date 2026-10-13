@@ -181,7 +181,7 @@ const schemaJsonLd = {
           "acceptedAnswer": {
             "@type": "Answer",
             "text":
-              "I corsi includono Hip Hop (tutti i livelli), Reggaeton Heels, Stiletto Heels, Dancehall, Afro Dance, Vogueing, Waacking, Commerciale, Danza Moderna, Baby Latin e l'Accademia Triennale di formazione professionale MSDF Academy."
+              "I corsi includono Commercial, Hip Hop, Modern, Vogueing, Afro, Heels, Ladystyle, Salsa & Bachata, Modern Contemporary, Country, Latin Baby, Afro Baby, Ballet, Dancehall, Latin Dance, Donne alla Riscossa e l'Accademia Triennale di formazione professionale MSDF Academy."
           }
         },
         {

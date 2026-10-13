@@ -5,6 +5,12 @@ import caraibico from "@/assets/caraibico.jpg";
 import vogueing from "@/assets/vogueing.jpg";
 import heels from "@/assets/heels.jpg";
 import hiphop from "@/assets/hiphop.jpg";
+import modern from "@/assets/modern.jpg";
+import contemporary from "@/assets/contemporary.jpg";
+import ladystyle from "@/assets/ladystyle.jpg";
+import country from "@/assets/country.jpg";
+import latinbaby from "@/assets/latinbaby.jpg";
+import ballet from "@/assets/ballet.jpg";
 
 // Docenti con foto dedicata
 import marcostra from "@/assets/marcostra.jpeg";
@@ -13,6 +19,7 @@ import kumo from "@/assets/kumo.jpeg";
 import ventrella from "@/assets/ventrella.jpeg";
 import cristina from "@/assets/cristina.jpeg";
 import teddy from "@/assets/teddy.jpeg";
+import edoardo from "@/assets/edoardo.jpeg";
 import carolina from "@/assets/carolina.jpeg";
 import emy from "@/assets/emy.jpeg";
 import emyCrew from "@/assets/emyCrew.jpeg";
@@ -26,9 +33,6 @@ import silvia from "@/assets/silvia.jpeg";
 import spedix from "@/assets/spedix.jpeg";
 import scotti from "@/assets/scotti.jpeg";
 import nicolo from "@/assets/nicolo.jpeg";
-
-// Fallback per docenti in attesa di foto
-import teacher1 from "@/assets/teacher1.jpg";
 
 export type Lesson = {
   time: string;
@@ -84,46 +88,100 @@ export const schedule: Record<Day, Lesson[]> = {
 
 export const disciplines = [
   {
-    name: "Afro",
-    image: afro,
-    description: "Groove, ritmo e percussioni con Nady e Sofia Derivi. Classi open e Afro Young per i più giovani.",
-    levels: ["Open", "Kids"],
-  },
-  {
-    name: "Dancehall",
-    image: dancehall,
-    description: "Energia giamaicana pura, steps iconici e attitude da party con Alice La Scotti.",
-    levels: ["Open"],
-  },
-  {
-    name: "Commerciale",
+    name: "Commercial",
     image: commerciale,
-    description: "Coreografie da videoclip, tecnica e presenza scenica con Marco Stra ed Edoardo. Sede delle crew USA Crew, Queen Crew, Royal Crew e Urban Lions.",
-    levels: ["Kids", "Principianti", "Avanzato"],
+    description: "Stile energico e performativo ispirato a videoclip, concerti e grandi palchi.",
+    levels: ["Open", "Crew", "Avanzato"],
   },
   {
-    name: "Caraibico",
-    image: caraibico,
-    description: "Salsa, Bachata e portamento con Emy e la Emy Crew. Include il corso Latin Baby con Eliana.",
-    levels: ["Open", "Kids"],
+    name: "Hip Hop",
+    image: hiphop,
+    description: "Groove, musicalità e tecnica della cultura urban, tra fondamentali e contaminazioni.",
+    levels: ["Kids", "Open", "Avanzato"],
+  },
+  {
+    name: "Modern",
+    image: modern,
+    description: "Danza dinamica ed espressiva che unisce tecnica, fluidità e interpretazione.",
+    levels: ["Open", "Tecnica"],
   },
   {
     name: "Vogueing",
     image: vogueing,
-    description: "Ballroom culture: hands performance, catwalk e duckwalk con Spedix, Mother della House of Dipstars.",
-    levels: ["Open"],
+    description: "Stile iconico della ballroom culture, fatto di pose, linee, attitude ed espressività.",
+    levels: ["Ballroom", "Open"],
+  },
+  {
+    name: "Afro",
+    image: afro,
+    description: "Energia, ritmo e groove attraverso movimenti e contaminazioni delle danze africane.",
+    levels: ["Open", "Groove"],
   },
   {
     name: "Heels",
     image: heels,
-    description: "Femminilità, carattere e tecnica sui tacchi con Emy e Sofia Ventrella. Include Heels Stiletto e Ladystyle.",
-    levels: ["Open"],
+    description: "Tecnica sui tacchi che sviluppa linee, controllo, eleganza, sensualità e sicurezza.",
+    levels: ["Open", "Tacchi"],
   },
   {
-    name: "Hip-Hop",
-    image: hiphop,
-    description: "Groove, freestyle e coreografia con Marco Stra e Kumo. Include lezioni di Streetdance.",
-    levels: ["Kids", "Open", "Avanzato"],
+    name: "Ladystyle",
+    image: ladystyle,
+    description: "Femminilità, eleganza e musicalità attraverso movimenti sensuali e coordinati.",
+    levels: ["Open", "Femminilità"],
+  },
+  {
+    name: "Salsa & Bachata",
+    image: caraibico,
+    description: "Ritmi caraibici, tecnica di coppia, musicalità e divertimento.",
+    levels: ["Coppia", "Open"],
+  },
+  {
+    name: "Modern Contemporary",
+    image: contemporary,
+    description: "Fusione tra modern e contemporaneo, con fluidità, dinamica ed espressività.",
+    levels: ["Open", "Espressivo"],
+  },
+  {
+    name: "Country",
+    image: country,
+    description: "Coreografie coinvolgenti ispirate alla line dance e alla tradizione country americana.",
+    levels: ["Line Dance", "Open"],
+  },
+  {
+    name: "Latin Baby",
+    image: latinbaby,
+    description: "Primi passi nei ritmi latini attraverso musica, gioco e semplici coreografie.",
+    levels: ["Baby (3-6)", "Kids"],
+  },
+  {
+    name: "Afro Baby",
+    image: afro,
+    description: "Ritmo, energia e coordinazione con movimenti afro pensati per i più piccoli.",
+    levels: ["Baby", "Kids"],
+  },
+  {
+    name: "Ballet",
+    image: ballet,
+    description: "Tecnica classica per sviluppare postura, eleganza, controllo, coordinazione e disciplina.",
+    levels: ["Classico", "Tutti i livelli"],
+  },
+  {
+    name: "Dancehall",
+    image: dancehall,
+    description: "Stile giamaicano energico e potente, caratterizzato da groove, attitude e passi specifici.",
+    levels: ["Open", "Attitude"],
+  },
+  {
+    name: "Latin Dance",
+    image: caraibico,
+    description: "Ritmi e contaminazioni latine trasformati in coreografie dinamiche e coinvolgenti.",
+    levels: ["Open", "Latino"],
+  },
+  {
+    name: "Donne alla Riscossa",
+    image: ladystyle,
+    description: "Un corso dedicato alle donne per ballare, divertirsi e riscoprire sicurezza, energia e femminilità.",
+    levels: ["Donne", "Open"],
   },
 ];
 
@@ -238,7 +296,7 @@ export const staff: StaffMember[] = [
   },
   {
     name: "Edoardo Bottigelli",
-    image: teacher1,
+    image: edoardo,
     styles: "Commercial Beginners",
     bio: "Ballerino professionista per produzioni video e live. Le sue lezioni uniscono precisione tecnica ed espressività da videoclip.",
     tags: ["Scuola"],

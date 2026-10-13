@@ -85,14 +85,6 @@ const academyDisciplines = [
   "Reggaeton",
 ];
 
-const creditsList = [
-  { event: "Irama", detail: "Concerto Stadio San Siro (Milano)" },
-  { event: "Clara", detail: "Tour Live & Videoclip musicali" },
-  { event: "Benji e Fede", detail: "Videoclip musicali ufficiali" },
-  { event: "Opening Act Star Internazionali", detail: "El Alfa, Beele, Nicky Jam, Gente de Zona, Anuel" },
-  { event: "RTL 102.5 Summer Hits", detail: "Arena di Verona" },
-  { event: "Produzioni Sky & Mediaset", detail: "Show televisivi e corpi di ballo" },
-];
 
 function Accademia() {
   const [activeYear, setActiveYear] = useState<AccademiaYear>("Primo Anno");
@@ -372,63 +364,6 @@ function Accademia() {
         </div>
       </section>
 
-      {/* Esperienze Professionali & Crediti */}
-      <section className="border-t border-border py-20 bg-card/30">
-        <div className="mx-auto max-w-6xl px-5">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div>
-              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
-                Esperienze Professionali
-              </span>
-              <h2 className="display-title mt-2 text-4xl sm:text-5xl">
-                Esperienze che hanno segnato il percorso
-              </h2>
-              <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-                Durante l'anno gli allievi partecipano attivamente a produzioni e progetti reali al fianco di star e produzioni nazionali e internazionali.
-                Perché il meglio non si studia solo a lezione, ma si diventa vivendolo.
-              </p>
-            </div>
-            <div className="flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs text-muted-foreground">
-              <Tv className="h-4 w-4 text-primary" />
-              <span>TV • Live Show • Videoclip • Arena</span>
-            </div>
-          </div>
-
-          <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {creditsList.map((item) => (
-              <div
-                key={item.event}
-                className="group rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/60 hover:shadow-lg"
-              >
-                <Trophy className="h-5 w-5 text-primary" />
-                <h3 className="display-title text-2xl mt-3 group-hover:text-primary transition-colors">
-                  {item.event}
-                </h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  {item.detail}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          {/* Final Show Highlight */}
-          <div className="mt-10 rounded-2xl border border-border bg-gradient-to-r from-card via-card/90 to-primary/10 p-8">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-              <div>
-                <span className="text-xs font-bold tracking-widest text-primary uppercase">Appuntamento Annuale</span>
-                <h3 className="display-title text-3xl mt-1">Final Show Professionale</h3>
-                <p className="mt-2 text-sm text-muted-foreground max-w-2xl">
-                  Ogni anno gli allievi salgono sul palco per una grande produzione teatrale con scenografie, luci, regia audio di livello assoluto
-                  davanti a migliaia di spettatori. Un traguardo indimenticabile che celebra il talento e segna l'avvio della carriera.
-                </p>
-              </div>
-              <span className="rounded-full bg-primary/20 border border-primary/40 px-5 py-2 text-xs font-bold text-primary uppercase tracking-widest shrink-0">
-                Live on Stage
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Le 14 Discipline */}
       <section className="border-t border-border py-20 grain-fade">
@@ -612,7 +547,29 @@ function Accademia() {
             </div>
           </div>
 
-          {/* Form Candidatura */}
+          {/* Box Work in Progress */}
+          <div className="rounded-2xl border border-border bg-card p-8 sm:p-12 flex flex-col justify-center items-center text-center shadow-2xl relative overflow-hidden">
+            <div className="neon-glow rounded-full bg-primary/10 p-5 text-primary mb-5">
+              <Sparkles className="h-10 w-10" />
+            </div>
+            <span className="text-xs font-bold tracking-widest text-primary uppercase">Casting MSDF Academy</span>
+            <h3 className="display-title text-3xl sm:text-4xl mt-2">Work in Progress</h3>
+            <p className="mt-4 max-w-md text-sm text-muted-foreground leading-relaxed">
+              Il form di candidatura e le date ufficiali dei prossimi casting per l'anno accademico sono attualmente in fase di definizione.
+              Resta sintonizzato o contattaci via email per ricevere in anteprima il bando ufficiale.
+            </p>
+            <div className="mt-8">
+              <a
+                href="mailto:msdancefactory2021@gmail.com?subject=Richiesta%20Info%20Casting%20MSDF%20Academy"
+                className="neon-glow inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-xs font-bold tracking-widest text-primary-foreground uppercase transition-transform hover:scale-105"
+              >
+                <Mail className="h-4 w-4" />
+                Richiedi info via email
+              </a>
+            </div>
+          </div>
+
+          {/* Form di candidatura temporaneamente commentato
           <form
             onSubmit={async (e) => {
               e.preventDefault();
@@ -656,7 +613,6 @@ function Accademia() {
             }}
             className="rounded-2xl border border-border bg-card p-6 sm:p-8 flex flex-col justify-between shadow-2xl"
           >
-            {/* Honeypot invisibile per bot */}
             <input
               type="text"
               name="bot_field"
@@ -697,7 +653,6 @@ function Accademia() {
                   />
                 </div>
 
-                {/* Tutela Minori: Selezione se candidato minorenne */}
                 <div className="rounded-xl border border-border/80 bg-background/50 p-4 space-y-2.5">
                   <label className="flex items-center gap-2.5 cursor-pointer text-xs font-medium text-foreground select-none">
                     <input
@@ -734,7 +689,6 @@ function Accademia() {
                   className="resize-none rounded-lg border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary transition-colors"
                 />
 
-                {/* Privacy Consent (GDPR Art. 13) */}
                 <div className="flex items-start gap-2.5 pt-1">
                   <input
                     type="checkbox"
@@ -778,6 +732,7 @@ function Accademia() {
               )}
             </div>
           </form>
+          */}
         </div>
       </section>
 

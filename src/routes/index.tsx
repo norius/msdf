@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { Calendar, Clock, MapPin, Phone, Mail, Instagram, ArrowRight, TrainFront, Navigation, ExternalLink, Footprints } from "lucide-react";
+import { useState, useCallback } from "react";
+import { Calendar, Clock, MapPin, Phone, Mail, Instagram, ArrowRight, TrainFront, Navigation, ExternalLink, Footprints, ChevronLeft, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
+import useEmblaCarousel from "embla-carousel-react";
 import heroImg from "@/assets/hero.jpg";
 import { days, schedule, disciplines, type Day } from "@/components/dance/data";
 import { submitContactForm } from "@/lib/actions";
@@ -50,6 +51,20 @@ function Index() {
   const [activeDay, setActiveDay] = useState<Day>("Lunedì");
   const [sent, setSent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: "start",
+    containScroll: "trimSnaps",
+    dragFree: true,
+  });
+
+  const scrollPrev = useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev();
+  }, [emblaApi]);
+
+  const scrollNext = useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext();
+  }, [emblaApi]);
 
   return (
     <>
@@ -168,42 +183,72 @@ function Index() {
       {/* Discipline */}
       <section id="corsi" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-5">
-          <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">Discipline</span>
-          <h2 className="display-title mt-4 text-4xl sm:text-5xl">Sette modi di muoverti</h2>
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">Discipline</span>
+              <h2 className="display-title mt-2 text-4xl sm:text-5xl">16 modi di esprimerti</h2>
+              <p className="mt-3 max-w-xl text-sm text-muted-foreground">
+                Dall'energia dell'urban alla precisione classica, dai ritmi caraibici alle classi baby e ai percorsi dedicati alle donne.
+              </p>
+            </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {disciplines.map((d) => (
-              <article
-                key={d.name}
-                className="group relative overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/70"
+            {/* Carousel Arrows */}
+            <div className="flex items-center gap-2 sm:justify-end">
+              <button
+                onClick={scrollPrev}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-all hover:border-primary/60 hover:text-foreground hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
+                aria-label="Disciplina precedente"
               >
-                <div className="relative h-56 overflow-hidden">
-                  <img
-                    src={d.image}
-                    alt={`Lezione di ${d.name} alla MS Dance Factory`}
-                    width={800}
-                    height={1000}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
-                  <h3 className="display-title absolute bottom-3 left-5 text-3xl">{d.name}</h3>
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <button
+                onClick={scrollNext}
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-all hover:border-primary/60 hover:text-foreground hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
+                aria-label="Disciplina successiva"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Disciplines Carousel */}
+          <div className="mt-8 overflow-hidden cursor-grab active:cursor-grabbing" ref={emblaRef}>
+            <div className="flex gap-5">
+              {disciplines.map((d) => (
+                <div
+                  key={d.name}
+                  className="min-w-0 flex-[0_0_85%] sm:flex-[0_0_46%] md:flex-[0_0_32%] lg:flex-[0_0_24%]"
+                >
+                  <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:border-primary/60 hover:shadow-xl">
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <img
+                        src={d.image}
+                        alt={`Lezione di ${d.name} alla MS Dance Factory`}
+                        width={800}
+                        height={600}
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
+                      <h3 className="display-title absolute bottom-3 left-4 text-2xl sm:text-3xl">{d.name}</h3>
+                    </div>
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <p className="text-sm leading-relaxed text-muted-foreground">{d.description}</p>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {d.levels.map((l) => (
+                          <span
+                            key={l}
+                            className="rounded-full bg-secondary px-2.5 py-0.5 text-[10px] font-semibold tracking-widest text-foreground/80 uppercase"
+                          >
+                            {l}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
                 </div>
-                <div className="p-5">
-                  <p className="text-sm leading-relaxed text-muted-foreground">{d.description}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    {d.levels.map((l) => (
-                      <span
-                        key={l}
-                        className="rounded-full bg-secondary px-3 py-1 text-[11px] font-semibold tracking-widest text-foreground/80 uppercase"
-                      >
-                        {l}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>

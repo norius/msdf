@@ -42,9 +42,9 @@ export function Footer() {
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <span className="font-semibold text-foreground/90">MS Dance Factory</span>
             <span>•</span>
-            <span>Partita IVA: <strong className="font-mono text-foreground/90 tracking-wider">99999999999</strong></span>
+            <span>Partita IVA: <strong className="font-mono text-foreground/90 tracking-wider">11939370968</strong></span>
             <span>•</span>
-            <span>Codice Fiscale: <strong className="font-mono text-foreground/90 tracking-wider">99999999999</strong></span>
+            <span>Codice Fiscale: <strong className="font-mono text-foreground/90 tracking-wider">11939370968</strong></span>
           </p>
 
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
