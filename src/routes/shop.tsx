@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Sparkles, ShieldCheck, MapPin } from "lucide-react";
+import { Sparkles, ShieldCheck, MapPin, Info } from "lucide-react";
 import felpaImg from "@/assets/felpa.jpeg";
 import magliettaImg from "@/assets/maglietta.jpeg";
 import pantaloneImg from "@/assets/pantalone.jpeg";
@@ -12,25 +12,25 @@ export const Route = createFileRoute("/shop")({
   head: () => ({
     meta: [
       {
-        title: "Official Shop | MS Dance Factory Merch & Streetwear — Marco Stra",
+        title: "Official Showcase | MS Dance Factory Merch & Streetwear — Marco Stra",
       },
       {
         name: "description",
         content:
-          "Abbigliamento streetwear e dance gear ufficiale di MS Dance Factory e Marco Stra. Felpe oversize, t-shirt e top crop con ritiro presso la sede a Rho (Milano).",
+          "Vetrina ufficiale streetwear e dance gear di MS Dance Factory e Marco Stra. Felpe oversize, t-shirt, top crop e accessori: campionario e informazioni disponibili presso la nostra sede a Rho (Milano).",
       },
       {
         name: "keywords",
         content:
-          "shop ms dance factory, felpe marco stra, streetwear danza milano, merch msdf, abbigliamento hip hop rho",
+          "showcase ms dance factory, felpe marco stra, streetwear danza milano, merch msdf, abbigliamento hip hop rho",
       },
       {
         property: "og:title",
-        content: "Official Shop | MS Dance Factory Merch & Streetwear — Marco Stra",
+        content: "Official Showcase | MS Dance Factory Merch & Streetwear — Marco Stra",
       },
       {
         property: "og:description",
-        content: "Streetwear e dance gear ufficiale per allievi e supporter della MS Dance Factory a Rho.",
+        content: "Vetrina ufficiale streetwear e dance gear per allievi e supporter della MS Dance Factory a Rho. Campionario ed informazioni presso la sede.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.msdancefactory.it/shop" },
@@ -43,12 +43,6 @@ export const Route = createFileRoute("/shop")({
   component: ShopPage,
 });
 
-type ProductSize = {
-  name: string;
-  price: string;
-  badge?: string;
-};
-
 type ProductColor = {
   name: string;
   colorClass: string;
@@ -59,11 +53,9 @@ type Product = {
   id: string;
   name: string;
   category: "hoodies" | "tshirts" | "tops" | "pants" | "bags";
-  price: string;
   tag?: string;
   description: string;
   image: string;
-  sizes?: ProductSize[];
   colors?: ProductColor[];
 };
 
@@ -72,17 +64,10 @@ const products: Product[] = [
     id: "hoodie-official-msdf",
     name: "MSDF Official Hoodie",
     category: "hoodies",
-    price: "€55.00",
     tag: "BEST SELLER",
     description:
       "Felpa oversize con cappuccio in french terry nero premium. Logo centrale MS Dance Factory con accenti neon, tasca marsupio e claim iconico 'DANCE FIRST. THINK LATER.' serigrafato lungo la manica.",
     image: felpaImg,
-    sizes: [
-      { name: "S", price: "€55.00" },
-      { name: "M", price: "€55.00" },
-      { name: "L", price: "€55.00" },
-      { name: "XL", price: "€55.00" },
-    ],
     colors: [
       { name: "Nero", colorClass: "bg-neutral-900", borderClass: "border-neutral-600" },
     ],
@@ -91,17 +76,10 @@ const products: Product[] = [
     id: "tee-classic-msdf",
     name: "T-Shirt Classic Logo MSDF",
     category: "tshirts",
-    price: "€30.00",
     tag: "ESSENTIAL",
     description:
       "T-shirt girocollo in 100% cotone pettinato pesante con fit contemporaneo. Logo ufficiale MS Dance Factory sul petto con dettagli in rosso fuoco.",
     image: magliettaImg,
-    sizes: [
-      { name: "S", price: "€30.00" },
-      { name: "M", price: "€30.00" },
-      { name: "L", price: "€30.00" },
-      { name: "XL", price: "€30.00" },
-    ],
     colors: [
       { name: "Nero", colorClass: "bg-neutral-900", borderClass: "border-neutral-600" },
     ],
@@ -110,17 +88,10 @@ const products: Product[] = [
     id: "top-crop-msdf",
     name: "MSDF Crop Top",
     category: "tops",
-    price: "€25.00",
     tag: "MUST-HAVE",
     description:
       "Top crop sagomato con spalline sottili in tessuto tecnico elasticizzato traspirante e logo geometrico MSDF sul fondo. Perfetto per Heels, Commercial, Dancehall e workout.",
     image: topImg,
-    sizes: [
-      { name: "XS", price: "€25.00" },
-      { name: "S", price: "€25.00" },
-      { name: "M", price: "€25.00" },
-      { name: "L", price: "€25.00" },
-    ],
     colors: [
       { name: "Nero", colorClass: "bg-neutral-950", borderClass: "border-neutral-700" },
       { name: "Bianco", colorClass: "bg-neutral-100", borderClass: "border-neutral-300" },
@@ -130,17 +101,10 @@ const products: Product[] = [
     id: "pants-baggy-msdf",
     name: "MSDF Baggy Sweatpants",
     category: "pants",
-    price: "€45.00",
     tag: "NEW DROP",
     description:
       "Pantalone tuta oversize dal fit baggy a gamba larga, con elastico arricciato in vita, coulisse regolabile e lettering MSDANCEFACTORY serigrafato a contrasto.",
     image: pantaloneImg,
-    sizes: [
-      { name: "S", price: "€45.00" },
-      { name: "M", price: "€45.00" },
-      { name: "L", price: "€45.00" },
-      { name: "XL", price: "€45.00" },
-    ],
     colors: [
       { name: "Nero", colorClass: "bg-neutral-900", borderClass: "border-neutral-600" },
     ],
@@ -149,15 +113,10 @@ const products: Product[] = [
     id: "bag-urban-duffle",
     name: "MSDF Urban Dancer Duffle Bag",
     category: "bags",
-    price: "€20.00",
     tag: "ACCESSORI",
     description:
-      "Borsone sportivo rinforzato con scomparto portascarpe ventilato, tasche multifunzione e tracolla ergonomica imbottita. Grafica ufficiale MSDF e claim 'Dance first. It's more than a dance here'. Disponibile in 2 dimensioni (Piccolo a 20€ e Grande a 25€) e 2 colori (Nero e Rosso).",
+      "Borsone sportivo rinforzato con scomparto portascarpe ventilato, tasche multifunzione e tracolla ergonomica imbottita. Grafica ufficiale MSDF e claim 'Dance first. It's more than a dance here'. Disponibile in 2 colorazioni (Nero e Rosso).",
     image: bagImg,
-    sizes: [
-      { name: "Piccolo", price: "€20.00", badge: "20€" },
-      { name: "Grande", price: "€25.00", badge: "25€" },
-    ],
     colors: [
       { name: "Nero", colorClass: "bg-neutral-950", borderClass: "border-neutral-700" },
       { name: "Rosso", colorClass: "bg-red-600", borderClass: "border-red-500" },
@@ -166,18 +125,9 @@ const products: Product[] = [
 ];
 
 function ProductCard({ product }: { product: Product }) {
-  const [selectedSize, setSelectedSize] = useState<ProductSize | null>(
-    product.sizes?.[0] ?? null
-  );
   const [selectedColor, setSelectedColor] = useState<ProductColor | null>(
     product.colors?.[0] ?? null
   );
-
-  const currentPrice = selectedSize ? selectedSize.price : product.price;
-  const hasVariablePricing =
-    product.sizes &&
-    product.sizes.length > 1 &&
-    new Set(product.sizes.map((s) => s.price)).size > 1;
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:border-primary/60 hover:shadow-2xl">
@@ -194,15 +144,9 @@ function ProductCard({ product }: { product: Product }) {
             {product.tag}
           </span>
         )}
-        <div className="absolute bottom-3 right-4 flex flex-col items-end">
-          {hasVariablePricing && (
-            <span className="text-[10px] font-bold tracking-wider text-primary uppercase drop-shadow">
-              {selectedSize ? `Formato: ${selectedSize.name}` : "Da"}
-            </span>
-          )}
-          <span className="display-title text-2xl sm:text-3xl text-foreground drop-shadow-md">
-            {currentPrice}
-          </span>
+        <div className="absolute bottom-3 right-4 flex items-center gap-1.5 rounded-full bg-background/85 px-3 py-1.5 text-xs font-semibold text-foreground backdrop-blur-md border border-border/60 shadow-md">
+          <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
+          <span>In Sede</span>
         </div>
       </div>
 
@@ -213,85 +157,8 @@ function ProductCard({ product }: { product: Product }) {
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {product.description}
         </p>
-
-        {/* Options Section */}
-        <div className="mt-5 space-y-4 border-t border-border/60 pt-4">
-          {/* Color Selector */}
-          {product.colors && product.colors.length > 0 && (
-            <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-                <span>Colore</span>
-                <span className="text-foreground font-bold">{selectedColor?.name}</span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {product.colors.map((c) => {
-                  const isSelected = selectedColor?.name === c.name;
-                  return (
-                    <button
-                      key={c.name}
-                      type="button"
-                      onClick={() => setSelectedColor(c)}
-                      className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all ${isSelected
-                          ? "bg-primary/15 border-2 border-primary text-foreground font-semibold shadow-sm"
-                          : "bg-secondary/40 border border-border text-muted-foreground hover:text-foreground hover:border-border/80"
-                        }`}
-                    >
-                      <span
-                        className={`h-3 w-3 rounded-full border ${c.colorClass} ${c.borderClass || "border-border"}`}
-                      />
-                      <span>{c.name}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-
-          {/* Size / Dimension Selector */}
-          {product.sizes && product.sizes.length > 0 && (
-            <div>
-              <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
-                <span>{product.category === "bags" ? "Dimensione" : "Taglia"}</span>
-                <span className="text-foreground font-bold">
-                  {selectedSize?.name} {selectedSize?.price && `(${selectedSize.price})`}
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {product.sizes.map((s) => {
-                  const isSelected = selectedSize?.name === s.name;
-                  return (
-                    <button
-                      key={s.name}
-                      type="button"
-                      onClick={() => setSelectedSize(s)}
-                      className={`rounded-lg px-3.5 py-1.5 text-xs font-bold tracking-wide transition-all ${isSelected
-                          ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 scale-102"
-                          : "bg-secondary/50 border border-border text-muted-foreground hover:text-foreground hover:border-primary/40"
-                        }`}
-                    >
-                      {s.name} {s.badge && <span className="ml-1 opacity-80">({s.badge})</span>}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Quick info / Desk notice */}
-        <div className="mt-auto pt-6">
-          <div className="flex items-center justify-between gap-2 rounded-xl bg-secondary/30 px-3.5 py-2.5 text-xs border border-border/50">
-            <span className="text-muted-foreground">Disponibile al Desk MSDF</span>
-            <a
-              href="#info-acquisto"
-              className="font-bold text-primary hover:underline hover:text-primary/80 transition-colors"
-            >
-              Info & Ritiro →
-            </a>
-          </div>
-        </div>
       </div>
-    </article>
+    </article >
   );
 }
 
@@ -319,7 +186,7 @@ function ShopPage() {
         <div className="relative z-10 mx-auto w-full max-w-6xl px-5">
           <div className="mb-4">
             <p className="text-xs sm:text-sm font-bold tracking-[0.3em] text-primary uppercase">
-              OFFICIAL MERCHANDISE • STREETWEAR
+              OFFICIAL SHOWCASE • STREETWEAR & MERCH
             </p>
           </div>
           <h1 className="display-title neon-text max-w-4xl text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.92] tracking-tight">
@@ -327,35 +194,60 @@ function ShopPage() {
             DANCE GEAR
           </h1>
           <p className="mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg leading-relaxed">
-            Indossa l'energia e l'identità della nostra scuola. Capi dal taglio streetwear contemporaneo e accessori pensati per resistere alle sessioni più intense in sala.
+            Vetrina ufficiale della collezione MS Dance Factory. Capi dal taglio streetwear contemporaneo e accessori pensati per le sessioni in sala. Per informazioni su taglie, campionario e disponibilità, vieni a trovarci direttamente al desk della scuola a Rho.
           </p>
         </div>
       </section>
 
-      {/* Info notice bar */}
+      {/* Info notice bar
       <section className="border-y border-border bg-card/50 py-4">
         <div className="mx-auto max-w-6xl px-5 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm">
           <div className="flex items-center gap-2 text-foreground/90">
             <MapPin className="h-4 w-4 text-primary shrink-0" />
-            <span>Ritiro immediato presso la <strong>Direzione MSDF</strong> a Rho</span>
+            <span>Informazioni e disponibilità presso la <strong>Direzione MSDF</strong> a Rho</span>
           </div>
           <div className="flex items-center gap-2 text-foreground/90">
             <Sparkles className="h-4 w-4 text-primary shrink-0" />
-            <span>Tessuti premium 100% cotone pesante e dettagli riflettenti</span>
+            <span>Tessuti premium 100% cotone pesante e dettagli curati</span>
           </div>
           <div className="flex items-center gap-2 text-foreground/90">
             <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
-            <span>Edizione limitata esclusiva per la stagione 2026/27</span>
+            <span>Campionario disponibile in sede per toccare con mano la qualità</span>
           </div>
         </div>
-      </section>
+      </section> */}
+
+      {/* Showcase notice banner */}
+      <div className="mx-auto max-w-6xl px-5 pt-10">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-primary/30 bg-primary/5 p-5 backdrop-blur-sm">
+          <div className="flex items-center gap-3">
+            <div className="rounded-full bg-primary/20 p-2.5 text-primary shrink-0">
+              <Info className="h-5 w-5" />
+            </div>
+            <div>
+              <h3 className="text-sm sm:text-base font-bold text-foreground">
+                Vetrina Ufficiale MSDF — Informazioni in Sede
+              </h3>
+              <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
+                Questa pagina funge da vetrina espositiva della nostra collezione. Per conoscere disponibilità, dettagli, verificare le taglie e richiedere informazioni, passa a trovarci al desk della scuola.
+              </p>
+            </div>
+          </div>
+          <a
+            href="#info-sede"
+            className="neon-border shrink-0 rounded-full px-4 py-2 text-xs font-semibold tracking-wider text-foreground uppercase transition-transform hover:scale-105"
+          >
+            Come Funziona
+          </a>
+        </div>
+      </div>
 
       {/* Catalog */}
-      <section className="py-20 sm:py-28">
+      <section className="py-12 sm:py-20">
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">Catalogo Ufficiale</span>
+              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">Vetrina Capi</span>
               <h2 className="display-title mt-2 text-4xl sm:text-5xl">I Capi della Collezione</h2>
             </div>
 
@@ -391,22 +283,22 @@ function ShopPage() {
             ))}
           </div>
 
-          {/* How to purchase card */}
-          <div id="info-acquisto" className="neon-border mt-16 rounded-2xl bg-card/70 p-8 backdrop-blur">
+          {/* How to purchase / info card */}
+          <div id="info-sede" className="neon-border mt-16 rounded-2xl bg-card/70 p-8 backdrop-blur">
             <div className="grid gap-6 md:grid-cols-3">
               <div>
                 <span className="text-xs font-bold tracking-widest text-primary uppercase">01. Prova in sede</span>
                 <h4 className="display-title text-xl mt-2">Campionario disponibile</h4>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Tutti i capi sono esposti nella hall della scuola per toccare con mano la qualità del tessuto e verificare la taglia esatta.
+                  I capi della collezione sono esposti nella hall della scuola: puoi vederli da vicino, toccare con mano la qualità del tessuto e verificare la vestibilità.
                 </p>
               </div>
 
               <div>
-                <span className="text-xs font-bold tracking-widest text-primary uppercase">02. Pagamento facile</span>
-                <h4 className="display-title text-xl mt-2">In sede o digitale</h4>
+                <span className="text-xs font-bold tracking-widest text-primary uppercase">02. Informazioni al Desk</span>
+                <h4 className="display-title text-xl mt-2">Chiedi in segreteria</h4>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Puoi acquistare direttamente alla Direzione MSDF con contanti, POS o riservare il tuo capo tramite bonifico / Satispay.
+                  Per conoscere tutti i dettagli, chiedere informazioni sulle taglie disponibili o richiedere il tuo capo, vieni a trovarci alla segreteria della scuola a Rho.
                 </p>
               </div>
 
@@ -414,9 +306,17 @@ function ShopPage() {
                 <span className="text-xs font-bold tracking-widest text-primary uppercase">03. Supporta le Crew</span>
                 <h4 className="display-title text-xl mt-2">Progetto Dance Factory</h4>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Una parte dei proventi del merchandising ufficiale contribuisce a finanziare le trasferte e le iscrizioni delle nostre crew alle gare.
+                  Indossare il merchandising ufficiale contribuisce a sostenere la scuola e a finanziare le trasferte e le competizioni delle nostre crew agonistiche.
                 </p>
               </div>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
+              <div className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-primary shrink-0" />
+                <span>Ci trovi in <strong>Via Giuseppe Di Vittorio 2/B, 20017 Rho (Milano)</strong></span>
+              </div>
+              <span className="font-semibold text-foreground/80">MS Dance Factory • Direzione & Segreteria</span>
             </div>
           </div>
         </div>
