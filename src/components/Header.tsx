@@ -20,14 +20,25 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-3">
         {isHome ? (
-          <button onClick={handleHomeClick} className="min-w-0 hover:opacity-90 transition-opacity text-left cursor-pointer">
-            <p className="display-title truncate text-xl leading-none sm:text-2xl">MS DANCE FACTORY</p>
-            <p className="neon-text font-signature -mt-0.5 text-base italic sm:text-lg">Marco Stra</p>
+          <button
+            onClick={handleHomeClick}
+            className="min-w-0 hover:opacity-90 transition-opacity text-left cursor-pointer"
+          >
+            <p className="display-title truncate text-xl leading-none sm:text-2xl">
+              MS DANCE FACTORY
+            </p>
+            <p className="neon-text font-signature -mt-0.5 text-base italic sm:text-lg">
+              Marco Stra
+            </p>
           </button>
         ) : (
           <Link to="/" className="min-w-0 hover:opacity-90 transition-opacity">
-            <p className="display-title truncate text-xl leading-none sm:text-2xl">MS DANCE FACTORY</p>
-            <p className="neon-text font-signature -mt-0.5 text-base italic sm:text-lg">Marco Stra</p>
+            <p className="display-title truncate text-xl leading-none sm:text-2xl">
+              MS DANCE FACTORY
+            </p>
+            <p className="neon-text font-signature -mt-0.5 text-base italic sm:text-lg">
+              Marco Stra
+            </p>
           </Link>
         )}
         <nav className="flex items-center gap-6 text-sm text-muted-foreground">
@@ -64,16 +75,10 @@ export function Header() {
               >
                 Accademia
               </Link>
-              <Link
-                to="/about"
-                className="hidden transition-colors hover:text-foreground sm:block"
-              >
+              <Link to="/about" className="hidden transition-colors hover:text-foreground sm:block">
                 About us
               </Link>
-              <Link
-                to="/shop"
-                className="hidden transition-colors hover:text-foreground sm:block"
-              >
+              <Link to="/shop" className="hidden transition-colors hover:text-foreground sm:block">
                 Shop
               </Link>
               <button
@@ -85,10 +90,7 @@ export function Header() {
             </>
           ) : (
             <>
-              <Link
-                to="/"
-                className="hidden transition-colors hover:text-foreground sm:block"
-              >
+              <Link to="/" className="hidden transition-colors hover:text-foreground sm:block">
                 Home
               </Link>
               <Link
@@ -114,22 +116,31 @@ export function Header() {
               </Link>
               <Link
                 to="/accademia"
-                className={`hidden transition-colors sm:block ${location.pathname === "/accademia" ? "text-primary font-medium" : "hover:text-foreground"
-                  }`}
+                className={`hidden transition-colors sm:block ${
+                  location.pathname === "/accademia"
+                    ? "text-primary font-medium"
+                    : "hover:text-foreground"
+                }`}
               >
                 Accademia
               </Link>
               <Link
                 to="/about"
-                className={`hidden transition-colors sm:block ${location.pathname === "/about" ? "text-primary font-medium" : "hover:text-foreground"
-                  }`}
+                className={`hidden transition-colors sm:block ${
+                  location.pathname === "/about"
+                    ? "text-primary font-medium"
+                    : "hover:text-foreground"
+                }`}
               >
                 About us
               </Link>
               <Link
                 to="/shop"
-                className={`hidden transition-colors sm:block ${location.pathname === "/shop" ? "text-primary font-medium" : "hover:text-foreground"
-                  }`}
+                className={`hidden transition-colors sm:block ${
+                  location.pathname === "/shop"
+                    ? "text-primary font-medium"
+                    : "hover:text-foreground"
+                }`}
               >
                 Shop
               </Link>
@@ -151,7 +162,10 @@ export function Header() {
                 <span className="sr-only">Menu</span>
               </button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] border-l border-border/60 bg-background/95 backdrop-blur-xl p-6 flex flex-col">
+            <SheetContent
+              side="right"
+              className="w-[300px] border-l border-border/60 bg-background/95 backdrop-blur-xl p-6 flex flex-col"
+            >
               <SheetHeader className="text-left">
                 <SheetTitle>
                   <div className="min-w-0">
@@ -164,32 +178,36 @@ export function Header() {
                 <Link
                   to="/"
                   onClick={() => setIsOpen(false)}
-                  className={`text-left transition-colors text-xl font-semibold uppercase tracking-wider ${location.pathname === "/" ? "text-primary" : "hover:text-foreground"
-                    }`}
+                  className={`text-left transition-colors text-xl font-semibold uppercase tracking-wider ${
+                    location.pathname === "/" ? "text-primary" : "hover:text-foreground"
+                  }`}
                 >
                   Home
                 </Link>
                 <Link
                   to="/accademia"
                   onClick={() => setIsOpen(false)}
-                  className={`text-left transition-colors text-xl font-semibold uppercase tracking-wider ${location.pathname === "/accademia" ? "text-primary" : "hover:text-foreground"
-                    }`}
+                  className={`text-left transition-colors text-xl font-semibold uppercase tracking-wider ${
+                    location.pathname === "/accademia" ? "text-primary" : "hover:text-foreground"
+                  }`}
                 >
                   Accademia
                 </Link>
                 <Link
                   to="/about"
                   onClick={() => setIsOpen(false)}
-                  className={`text-left transition-colors text-xl font-semibold uppercase tracking-wider ${location.pathname === "/about" ? "text-primary" : "hover:text-foreground"
-                    }`}
+                  className={`text-left transition-colors text-xl font-semibold uppercase tracking-wider ${
+                    location.pathname === "/about" ? "text-primary" : "hover:text-foreground"
+                  }`}
                 >
                   About us
                 </Link>
                 <Link
                   to="/shop"
                   onClick={() => setIsOpen(false)}
-                  className={`text-left transition-colors text-xl font-semibold uppercase tracking-wider ${location.pathname === "/shop" ? "text-primary" : "hover:text-foreground"
-                    }`}
+                  className={`text-left transition-colors text-xl font-semibold uppercase tracking-wider ${
+                    location.pathname === "/shop" ? "text-primary" : "hover:text-foreground"
+                  }`}
                 >
                   Shop
                 </Link>

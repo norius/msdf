@@ -114,13 +114,14 @@
 }
 
 @utility grain-fade {
-  background-image: radial-gradient(circle at 50% 0%,
-      color-mix(in oklab, var(--neon) 12%, transparent),
-      transparent 60%);
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    color-mix(in oklab, var(--neon) 12%, transparent),
+    transparent 60%
+  );
 }
 
 @keyframes logoFadePulse {
-
   0%,
   100% {
     opacity: 0.1;

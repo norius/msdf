@@ -32,8 +32,7 @@ export const Route = createFileRoute("/accademia")({
   head: () => ({
     meta: [
       {
-        title:
-          "MSDF Academy | Casting & Accademia Professionale Danza Rho — Marco Stra",
+        title: "MSDF Academy | Casting & Accademia Professionale Danza Rho — Marco Stra",
       },
       {
         name: "description",
@@ -47,8 +46,7 @@ export const Route = createFileRoute("/accademia")({
       },
       {
         property: "og:title",
-        content:
-          "MSDF Academy | Casting & Accademia Professionale Danza Rho — Marco Stra",
+        content: "MSDF Academy | Casting & Accademia Professionale Danza Rho — Marco Stra",
       },
       {
         property: "og:description",
@@ -62,17 +60,13 @@ export const Route = createFileRoute("/accademia")({
       },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [
-      { rel: "canonical", href: "https://www.msdancefactory.it/accademia" },
-    ],
+    links: [{ rel: "canonical", href: "https://www.msdancefactory.it/accademia" }],
   }),
   component: Accademia,
 });
 
 function scrollToId(id: string) {
-  document
-    .getElementById(id)
-    ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 const academyDisciplines = [
@@ -134,8 +128,8 @@ function Accademia() {
 
           <h1 className="display-title neon-text mt-4 max-w-4xl text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.92] tracking-tight">
             <span className="sr-only">
-              MSDF Academy — Percorso Professionale Triennale di Danza a Rho
-              (Milano) diretto da Marco Stra.{" "}
+              MSDF Academy — Percorso Professionale Triennale di Danza a Rho (Milano) diretto da
+              Marco Stra.{" "}
             </span>
             WE DON'T CREATE DANCERS.
             <br />
@@ -147,11 +141,10 @@ function Accademia() {
           </p>
 
           <p className="mt-5 max-w-2xl text-base text-muted-foreground sm:text-lg leading-relaxed">
-            Ogni grande carriera inizia con una scelta. La tua potrebbe iniziare
-            qui. Il percorso triennale di alta formazione professionale ideato e
-            diretto da <strong>Marco Stra</strong> per formare artisti completi,
-            pronti ad affrontare le sfide del mondo dello spettacolo e della
-            danza europea.
+            Ogni grande carriera inizia con una scelta. La tua potrebbe iniziare qui. Il percorso
+            triennale di alta formazione professionale ideato e diretto da{" "}
+            <strong>Marco Stra</strong> per formare artisti completi, pronti ad affrontare le sfide
+            del mondo dello spettacolo e della danza europea.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -178,8 +171,8 @@ function Accademia() {
                   Ammissioni Stagione 2026/27
                 </p>
                 <p className="mt-1 text-sm text-foreground/90">
-                  L'Academy è a numero chiuso e seleziona ballerini in base a
-                  merito, dedizione e potenziale.
+                  L'Academy è a numero chiuso e seleziona ballerini in base a merito, dedizione e
+                  potenziale.
                 </p>
               </div>
               <button
@@ -201,28 +194,23 @@ function Accademia() {
               <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
                 Cos'è MSDF Academy
               </span>
-              <h2 className="display-title mt-2 text-4xl sm:text-5xl">
-                Formare Artisti Completi.
-              </h2>
+              <h2 className="display-title mt-2 text-4xl sm:text-5xl">Formare Artisti Completi.</h2>
               <div className="mt-6 space-y-4 text-base text-muted-foreground leading-relaxed">
                 <p>
-                  <strong>MSDF Academy</strong> è il percorso di alta formazione
-                  di MS Dance Factory, dedicato a ballerine e ballerini che
-                  vogliono trasformare la danza in una professione concreta e
-                  duratura.
+                  <strong>MSDF Academy</strong> è il percorso di alta formazione di MS Dance
+                  Factory, dedicato a ballerine e ballerini che vogliono trasformare la danza in una
+                  professione concreta e duratura.
                 </p>
                 <p>
-                  Ideata e diretta da <strong>Marco Stra</strong>, nasce con un
-                  obiettivo preciso: formare performer versatili e preparati non
-                  solo a ballare, ma a <em>lavorare</em>.
+                  Ideata e diretta da <strong>Marco Stra</strong>, nasce con un obiettivo preciso:
+                  formare performer versatili e preparati non solo a ballare, ma a <em>lavorare</em>
+                  .
                 </p>
                 <p>
                   Il percorso combina: <strong>tecnica d'élite</strong>,{" "}
-                  <strong>performance sul palco</strong>,{" "}
-                  <strong>preparazione atletica</strong>,
+                  <strong>performance sul palco</strong>, <strong>preparazione atletica</strong>,
                   <strong>mentalità professionale</strong> e una{" "}
-                  <strong>visione internazionale</strong> del mercato dello
-                  spettacolo.
+                  <strong>visione internazionale</strong> del mercato dello spettacolo.
                 </p>
                 <div className="rounded-xl border border-primary/30 bg-primary/10 p-5 mt-6">
                   <p className="text-xs font-bold tracking-widest text-primary uppercase">
@@ -232,9 +220,8 @@ function Accademia() {
                     "TALENT OPENS THE DOOR. DISCIPLINE KEEPS IT OPEN."
                   </p>
                   <p className="mt-2 text-sm text-foreground/90">
-                    Non insegniamo semplicemente coreografie: coltiviamo
-                    ballerini consapevoli, versatili e pronti ad affrontare ogni
-                    set, audizione e palcoscenico.
+                    Non insegniamo semplicemente coreografie: coltiviamo ballerini consapevoli,
+                    versatili e pronti ad affrontare ogni set, audizione e palcoscenico.
                   </p>
                 </div>
               </div>
@@ -294,8 +281,8 @@ function Accademia() {
               Professional. Spacious. Inspiring.
             </h2>
             <p className="mt-3 text-sm text-muted-foreground">
-              Uno studio pensato per offrire le migliori condizioni di
-              allenamento e produzione, a pochi minuti da Milano.
+              Uno studio pensato per offrire le migliori condizioni di allenamento e produzione, a
+              pochi minuti da Milano.
             </p>
           </div>
 
@@ -304,30 +291,26 @@ function Accademia() {
               <p className="display-title text-4xl text-primary">296 MQ</p>
               <h3 className="display-title text-xl mt-2">Spazio Totale</h3>
               <p className="mt-2 text-xs text-muted-foreground">
-                Sale ampie fino a 296 mq, con altezze e metrature ideali per
-                coreografie di gruppo e produzioni video.
+                Sale ampie fino a 296 mq, con altezze e metrature ideali per coreografie di gruppo e
+                produzioni video.
               </p>
             </div>
 
             <div className="rounded-xl border border-border bg-card p-6">
               <Award className="h-8 w-8 text-primary" />
-              <h3 className="display-title text-xl mt-3">
-                Parquet Professionale
-              </h3>
+              <h3 className="display-title text-xl mt-3">Parquet Professionale</h3>
               <p className="mt-2 text-xs text-muted-foreground">
-                Pavimentazione ammortizzata specifica per la danza, studiata per
-                preservare articolazioni e muscoli.
+                Pavimentazione ammortizzata specifica per la danza, studiata per preservare
+                articolazioni e muscoli.
               </p>
             </div>
 
             <div className="rounded-xl border border-border bg-card p-6">
               <Zap className="h-8 w-8 text-primary" />
-              <h3 className="display-title text-xl mt-3">
-                Luci RGB & Audio Pro
-              </h3>
+              <h3 className="display-title text-xl mt-3">Luci RGB & Audio Pro</h3>
               <p className="mt-2 text-xs text-muted-foreground">
-                Impianto audio professionale ad alta fedeltà e luci ad effetto
-                RGB scenico per riprese video e show.
+                Impianto audio professionale ad alta fedeltà e luci ad effetto RGB scenico per
+                riprese video e show.
               </p>
             </div>
 
@@ -335,8 +318,8 @@ function Accademia() {
               <MapPin className="h-8 w-8 text-primary" />
               <h3 className="display-title text-xl mt-3">Rho Fiera (Milano)</h3>
               <p className="mt-2 text-xs text-muted-foreground">
-                Via Giuseppe Di Vittorio 2/B. Ambiente climatizzato, specchi a
-                parete continui e reception dedicata.
+                Via Giuseppe Di Vittorio 2/B. Ambiente climatizzato, specchi a parete continui e
+                reception dedicata.
               </p>
             </div>
           </div>
@@ -353,12 +336,10 @@ function Accademia() {
             <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
               Struttura Didattica
             </span>
-            <h2 className="display-title mt-2 text-4xl sm:text-5xl">
-              Il Percorso Triennale
-            </h2>
+            <h2 className="display-title mt-2 text-4xl sm:text-5xl">Il Percorso Triennale</h2>
             <p className="mt-3 text-sm text-muted-foreground">
-              Un percorso progressivo che accompagna la crescita tecnica,
-              artistica e professionale dello studente.
+              Un percorso progressivo che accompagna la crescita tecnica, artistica e professionale
+              dello studente.
             </p>
           </div>
 
@@ -367,26 +348,20 @@ function Accademia() {
               <span className="text-xs font-bold tracking-widest text-primary uppercase">
                 Anno 1
               </span>
-              <h3 className="display-title text-3xl mt-2">
-                Fonda le basi tecniche
-              </h3>
+              <h3 className="display-title text-3xl mt-2">Fonda le basi tecniche</h3>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed flex-1">
-                Costruzione dell'assetto corporeo, allineamento posturale,
-                potenziamento fisico, studio delle foundation urban e ballet
-                technique.
+                Costruzione dell'assetto corporeo, allineamento posturale, potenziamento fisico,
+                studio delle foundation urban e ballet technique.
               </p>
               <ul className="mt-6 space-y-2 border-t border-border pt-4 text-xs text-foreground/90">
                 <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 text-primary" /> Tecnica e
-                  allineamento
+                  <Check className="h-3.5 w-3.5 text-primary" /> Tecnica e allineamento
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 text-primary" /> Preparazione
-                  atletica
+                  <Check className="h-3.5 w-3.5 text-primary" /> Preparazione atletica
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 text-primary" /> Musicalità di
-                  base
+                  <Check className="h-3.5 w-3.5 text-primary" /> Musicalità di base
                 </li>
               </ul>
             </div>
@@ -398,26 +373,20 @@ function Accademia() {
               <span className="text-xs font-bold tracking-widest text-primary uppercase">
                 Anno 2
               </span>
-              <h3 className="display-title text-3xl mt-2">
-                Sviluppa il tuo stile
-              </h3>
+              <h3 className="display-title text-3xl mt-2">Sviluppa il tuo stile</h3>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed flex-1">
-                Approfondimento coreografico, contaminazione tra stili (House,
-                Vogueing, Heels, Modern), improvvisazione e ricerca
-                dell'identità artistica individuale.
+                Approfondimento coreografico, contaminazione tra stili (House, Vogueing, Heels,
+                Modern), improvvisazione e ricerca dell'identità artistica individuale.
               </p>
               <ul className="mt-6 space-y-2 border-t border-border pt-4 text-xs text-foreground/90">
                 <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 text-primary" /> Laboratori
-                  coreografici
+                  <Check className="h-3.5 w-3.5 text-primary" /> Laboratori coreografici
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 text-primary" /> Presenza
-                  scenica e acting
+                  <Check className="h-3.5 w-3.5 text-primary" /> Presenza scenica e acting
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 text-primary" /> Masterclass con
-                  ospiti
+                  <Check className="h-3.5 w-3.5 text-primary" /> Masterclass con ospiti
                 </li>
               </ul>
             </div>
@@ -426,26 +395,20 @@ function Accademia() {
               <span className="text-xs font-bold tracking-widest text-primary uppercase">
                 Anno 3
               </span>
-              <h3 className="display-title text-3xl mt-2">
-                Preparati al mondo del lavoro
-              </h3>
+              <h3 className="display-title text-3xl mt-2">Preparati al mondo del lavoro</h3>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed flex-1">
-                Simulazione di audizioni professionali, produzioni video e
-                musicali, live performance, contrattualistica e preparazione del
-                portfolio/showreel personale.
+                Simulazione di audizioni professionali, produzioni video e musicali, live
+                performance, contrattualistica e preparazione del portfolio/showreel personale.
               </p>
               <ul className="mt-6 space-y-2 border-t border-border pt-4 text-xs text-foreground/90">
                 <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 text-primary" /> Mock Auditions
-                  & Casting reali
+                  <Check className="h-3.5 w-3.5 text-primary" /> Mock Auditions & Casting reali
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 text-primary" /> Produzioni
-                  artistiche live
+                  <Check className="h-3.5 w-3.5 text-primary" /> Produzioni artistiche live
                 </li>
                 <li className="flex items-center gap-2">
-                  <Check className="h-3.5 w-3.5 text-primary" /> Showreel
-                  professionale
+                  <Check className="h-3.5 w-3.5 text-primary" /> Showreel professionale
                 </li>
               </ul>
             </div>
@@ -465,14 +428,13 @@ function Accademia() {
                   Diploma Riconosciuto a Livello Europeo
                 </h3>
                 <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  Al termine del percorso triennale, gli allievi conseguiranno
-                  il <strong>Diploma di Formazione Professionale</strong>, un
-                  titolo ufficiale che certifica le competenze tecniche,
-                  artistiche e professionali acquisite. Un valore concreto per
-                  lavorare in Italia e in Europa come{" "}
+                  Al termine del percorso triennale, gli allievi conseguiranno il{" "}
+                  <strong>Diploma di Formazione Professionale</strong>, un titolo ufficiale che
+                  certifica le competenze tecniche, artistiche e professionali acquisite. Un valore
+                  concreto per lavorare in Italia e in Europa come{" "}
                   <strong>
-                    insegnanti, coreografi, performer, membri di compagnie di
-                    danza e professionisti in grandi produzioni
+                    insegnanti, coreografi, performer, membri di compagnie di danza e professionisti
+                    in grandi produzioni
                   </strong>
                   .
                 </p>
@@ -489,12 +451,10 @@ function Accademia() {
             <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
               Piano Formativo
             </span>
-            <h2 className="display-title mt-2 text-4xl sm:text-5xl">
-              Le 14 Discipline
-            </h2>
+            <h2 className="display-title mt-2 text-4xl sm:text-5xl">Le 14 Discipline</h2>
             <p className="mt-3 text-sm text-muted-foreground">
-              Un curriculum completo studiato per rendere il ballerino versatile
-              ed estremamente competitivo sul mercato.
+              Un curriculum completo studiato per rendere il ballerino versatile ed estremamente
+              competitivo sul mercato.
             </p>
           </div>
 
@@ -524,13 +484,11 @@ function Accademia() {
               Calendario & Orari
             </span>
           </div>
-          <h2 className="display-title mt-4 text-4xl sm:text-5xl">
-            Schedule Settimanale
-          </h2>
+          <h2 className="display-title mt-4 text-4xl sm:text-5xl">Schedule Settimanale</h2>
           <p className="mt-3 max-w-2xl text-sm text-muted-foreground leading-relaxed">
-            Oltre 11-12 lezioni settimanali distribuite dal martedì al giovedì,
-            a partire dalle 15:00 fino alle 21:00/22:00. Seleziona l'anno e il
-            giorno per visualizzare la scansione oraria completa delle sale.
+            Oltre 11-12 lezioni settimanali distribuite dal martedì al giovedì, a partire dalle
+            15:00 fino alle 21:00/22:00. Seleziona l'anno e il giorno per visualizzare la scansione
+            oraria completa delle sale.
           </p>
 
           {/* Selezione Anno */}
@@ -612,9 +570,7 @@ function Accademia() {
                     {!isBreak && (lesson.room || lesson.teacher) && (
                       <p className="mt-1 text-xs tracking-wide text-muted-foreground uppercase">
                         {lesson.room ? `${lesson.room} · ` : ""}
-                        <strong className="text-foreground/90">
-                          {lesson.teacher}
-                        </strong>
+                        <strong className="text-foreground/90">{lesson.teacher}</strong>
                       </p>
                     )}
                   </div>
@@ -635,13 +591,10 @@ function Accademia() {
             <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
               Casting & Ammissioni
             </span>
-            <h2 className="display-title mt-2 text-4xl sm:text-5xl">
-              Come Partecipare
-            </h2>
+            <h2 className="display-title mt-2 text-4xl sm:text-5xl">Come Partecipare</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              L'Academy è selettiva e crede nel merito, nella dedizione e nel
-              potenziale di ogni danzatore. Il tuo futuro inizia qui: sei pronto
-              a scrivere il tuo prossimo capitolo?
+              L'Academy è selettiva e crede nel merito, nella dedizione e nel potenziale di ogni
+              danzatore. Il tuo futuro inizia qui: sei pronto a scrivere il tuo prossimo capitolo?
             </p>
 
             {/* 3 Steps */}
@@ -651,12 +604,9 @@ function Accademia() {
                   1
                 </span>
                 <div>
-                  <h4 className="display-title text-lg">
-                    Invia la tua candidatura
-                  </h4>
+                  <h4 className="display-title text-lg">Invia la tua candidatura</h4>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Compila il form con i tuoi dati e il tuo percorso di studi
-                    nella danza.
+                    Compila il form con i tuoi dati e il tuo percorso di studi nella danza.
                   </p>
                 </div>
               </div>
@@ -666,12 +616,10 @@ function Accademia() {
                   2
                 </span>
                 <div>
-                  <h4 className="display-title text-lg">
-                    Partecipa al casting
-                  </h4>
+                  <h4 className="display-title text-lg">Partecipa al casting</h4>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Audizione pratica e colloquio conoscitivo individuale con la
-                    direzione artistica di Marco Stra.
+                    Audizione pratica e colloquio conoscitivo individuale con la direzione artistica
+                    di Marco Stra.
                   </p>
                 </div>
               </div>
@@ -683,8 +631,8 @@ function Accademia() {
                 <div>
                   <h4 className="display-title text-lg">Entra in Academy</h4>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Firma del contratto, formalizzazione del piano di pagamento
-                    e inizio del percorso a settembre.
+                    Firma del contratto, formalizzazione del piano di pagamento e inizio del
+                    percorso a settembre.
                   </p>
                 </div>
               </div>
@@ -710,14 +658,11 @@ function Accademia() {
             <span className="text-xs font-bold tracking-widest text-primary uppercase">
               Casting MSDF Academy
             </span>
-            <h3 className="display-title text-3xl sm:text-4xl mt-2">
-              Work in Progress
-            </h3>
+            <h3 className="display-title text-3xl sm:text-4xl mt-2">Work in Progress</h3>
             <p className="mt-4 max-w-md text-sm text-muted-foreground leading-relaxed">
-              Il form di candidatura e le date ufficiali dei prossimi casting
-              per l'anno accademico sono attualmente in fase di definizione.
-              Resta sintonizzato o contattaci via email per ricevere in
-              anteprima il bando ufficiale.
+              Il form di candidatura e le date ufficiali dei prossimi casting per l'anno accademico
+              sono attualmente in fase di definizione. Resta sintonizzato o contattaci via email per
+              ricevere in anteprima il bando ufficiale.
             </p>
             <div className="mt-8">
               <a

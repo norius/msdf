@@ -38,7 +38,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
 
@@ -79,123 +79,119 @@ const schemaJsonLd = {
     {
       "@type": ["DanceSchool", "SportsActivityLocation", "EducationalOrganization"],
       "@id": "https://www.msdancefactory.it/#organization",
-      "name": "MS Dance Factory",
-      "alternateName": [
+      name: "MS Dance Factory",
+      alternateName: [
         "MSDF",
         "MS Dance Factory Rho",
         "Scuola di Danza MS Dance Factory",
         "MS Dance Factory Marco Stra",
-        "Scuola Danza Rho"
+        "Scuola Danza Rho",
       ],
-      "url": "https://www.msdancefactory.it",
-      "logo": "https://www.msdancefactory.it/favicon.ico",
-      "description":
+      url: "https://www.msdancefactory.it",
+      logo: "https://www.msdancefactory.it/favicon.ico",
+      description:
         "Scuola di danza urban e accademia professionale a Rho (Milano) diretta da Marco Stra. Corsi per ogni livello di Hip Hop, Heels, Dancehall, Afro, Vogueing, Danza Moderna e Academy triennale.",
-      "telephone": "+39 347 000 0000",
-      "email": "msdancefactory2021@gmail.com",
-      "priceRange": "€€",
-      "address": {
+      telephone: "+39 347 000 0000",
+      email: "msdancefactory2021@gmail.com",
+      priceRange: "€€",
+      address: {
         "@type": "PostalAddress",
-        "streetAddress": "Via Giuseppe Di Vittorio 2/B",
-        "addressLocality": "Rho",
-        "addressRegion": "MI",
-        "postalCode": "20017",
-        "addressCountry": "IT"
+        streetAddress: "Via Giuseppe Di Vittorio 2/B",
+        addressLocality: "Rho",
+        addressRegion: "MI",
+        postalCode: "20017",
+        addressCountry: "IT",
       },
-      "geo": {
+      geo: {
         "@type": "GeoCoordinates",
-        "latitude": 45.5298,
-        "longitude": 9.0401
+        latitude: 45.5298,
+        longitude: 9.0401,
       },
-      "areaServed": [
-        { "@type": "City", "name": "Rho" },
-        { "@type": "City", "name": "Milano" },
-        { "@type": "City", "name": "Pero" },
-        { "@type": "City", "name": "Lainate" },
-        { "@type": "City", "name": "Arese" },
-        { "@type": "City", "name": "Bollate" },
-        { "@type": "City", "name": "Cornaredo" },
-        { "@type": "City", "name": "Settimo Milanese" }
+      areaServed: [
+        { "@type": "City", name: "Rho" },
+        { "@type": "City", name: "Milano" },
+        { "@type": "City", name: "Pero" },
+        { "@type": "City", name: "Lainate" },
+        { "@type": "City", name: "Arese" },
+        { "@type": "City", name: "Bollate" },
+        { "@type": "City", name: "Cornaredo" },
+        { "@type": "City", name: "Settimo Milanese" },
       ],
-      "founder": {
+      founder: {
         "@type": "Person",
         "@id": "https://www.msdancefactory.it/#marcostra",
-        "name": "Marco Stra",
-        "jobTitle": "Direttore Artistico & Coreografo",
-        "sameAs": [
+        name: "Marco Stra",
+        jobTitle: "Direttore Artistico & Coreografo",
+        sameAs: [
           "https://www.youtube.com/@marcostra7236",
-          "https://www.instagram.com/marcostra_official/"
-        ]
+          "https://www.instagram.com/marcostra_official/",
+        ],
       },
-      "sameAs": [
+      sameAs: [
         "https://www.youtube.com/@marcostra7236",
-        "https://www.instagram.com/msdancefactory_/"
+        "https://www.instagram.com/msdancefactory_/",
       ],
-      "openingHoursSpecification": [
+      openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
-          "opens": "16:30",
-          "closes": "22:30"
-        }
-      ]
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"],
+          opens: "16:30",
+          closes: "22:30",
+        },
+      ],
     },
     {
       "@type": "Person",
       "@id": "https://www.msdancefactory.it/#marcostra",
-      "name": "Marco Stra",
-      "jobTitle": "Direttore Artistico & Coreografo",
-      "description":
+      name: "Marco Stra",
+      jobTitle: "Direttore Artistico & Coreografo",
+      description:
         "Ballerino professionista, performer televisivo e coreografo di spicco nella scena urban italiana. Fondatore e direttore artistico di MS Dance Factory e MSDF Academy a Rho (Milano).",
-      "worksFor": { "@id": "https://www.msdancefactory.it/#organization" },
-      "sameAs": [
+      worksFor: { "@id": "https://www.msdancefactory.it/#organization" },
+      sameAs: [
         "https://www.youtube.com/@marcostra7236",
-        "https://www.instagram.com/marcostra_official/"
-      ]
+        "https://www.instagram.com/marcostra_official/",
+      ],
     },
     {
       "@type": "FAQPage",
       "@id": "https://www.msdancefactory.it/#faq",
-      "mainEntity": [
+      mainEntity: [
         {
           "@type": "Question",
-          "name": "Dove si trova la scuola di danza MS Dance Factory?",
-          "acceptedAnswer": {
+          name: "Dove si trova la scuola di danza MS Dance Factory?",
+          acceptedAnswer: {
             "@type": "Answer",
-            "text":
-              "MS Dance Factory si trova a Rho (Milano) in Via Giuseppe Di Vittorio 2/B, comodamente raggiungibile da Rho Fiera, dalla stazione FS di Rho e dalla tangenziale ovest di Milano."
-          }
+            text: "MS Dance Factory si trova a Rho (Milano) in Via Giuseppe Di Vittorio 2/B, comodamente raggiungibile da Rho Fiera, dalla stazione FS di Rho e dalla tangenziale ovest di Milano.",
+          },
         },
         {
           "@type": "Question",
-          "name": "Chi è Marco Stra?",
-          "acceptedAnswer": {
+          name: "Chi è Marco Stra?",
+          acceptedAnswer: {
             "@type": "Answer",
-            "text":
-              "Marco Stra è ballerino, performer e coreografo. È il fondatore e direttore artistico di MS Dance Factory e di MSDF Academy a Rho (Milano)."
-          }
+            text: "Marco Stra è ballerino, performer e coreografo. È il fondatore e direttore artistico di MS Dance Factory e di MSDF Academy a Rho (Milano).",
+          },
         },
         {
           "@type": "Question",
-          "name": "Quali corsi di danza si tengono a Rho presso MS Dance Factory?",
-          "acceptedAnswer": {
+          name: "Quali corsi di danza si tengono a Rho presso MS Dance Factory?",
+          acceptedAnswer: {
             "@type": "Answer",
-            "text":
-              "I corsi includono Commercial, Hip Hop, Modern, Vogueing, Afro, Heels, Ladystyle, Salsa & Bachata, Modern Contemporary, Country, Latin Baby, Afro Baby, Ballet, Dancehall, Latin Dance, Donne alla Riscossa e l'Accademia Triennale di formazione professionale MSDF Academy."
-          }
+            text: "I corsi includono Commercial, Hip Hop, Modern, Vogueing, Afro, Heels, Ladystyle, Salsa & Bachata, Modern Contemporary, Country, Latin Baby, Afro Baby, Ballet, Dancehall, Latin Dance, Donne alla Riscossa e l'Accademia Triennale di formazione professionale MSDF Academy.",
+          },
         },
         {
           "@type": "Question",
-          "name": "Come fare una lezione di prova gratuita?",
-          "acceptedAnswer": {
+          name: "Come fare una lezione di prova gratuita?",
+          acceptedAnswer: {
             "@type": "Answer",
-            "text":
-              "MS Dance Factory offre una settimana di prova gratuita per tutti i nuovi iscritti. È possibile prenotarla compilando il modulo contatti sul sito web o via email."
-          }
-        }
-      ]
-    }
-  ]
+            text: "MS Dance Factory offre una settimana di prova gratuita per tutti i nuovi iscritti. È possibile prenotarla compilando il modulo contatti sul sito web o via email.",
+          },
+        },
+      ],
+    },
+  ],
 };
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({

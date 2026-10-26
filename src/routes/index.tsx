@@ -1,6 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useCallback } from "react";
-import { Calendar, Clock, MapPin, Phone, Mail, Instagram, ArrowRight, TrainFront, Navigation, ExternalLink, Footprints, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+  Calendar,
+  Clock,
+  MapPin,
+  Phone,
+  Mail,
+  Instagram,
+  ArrowRight,
+  TrainFront,
+  Navigation,
+  ExternalLink,
+  Footprints,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { toast } from "sonner";
 import useEmblaCarousel from "embla-carousel-react";
 import heroImg from "@/assets/hero.jpg";
@@ -36,9 +50,7 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://www.msdancefactory.it/" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [
-      { rel: "canonical", href: "https://www.msdancefactory.it/" },
-    ],
+    links: [{ rel: "canonical", href: "https://www.msdancefactory.it/" }],
   }),
   component: Index,
 });
@@ -68,7 +80,6 @@ function Index() {
 
   return (
     <>
-
       {/* Hero */}
       <section className="relative flex min-h-[92vh] items-end overflow-hidden pt-24">
         <img
@@ -90,14 +101,18 @@ function Index() {
           </div>
 
           <h1 className="display-title neon-text max-w-4xl text-3xl min-[400px]:text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-8xl leading-[0.92] tracking-tight">
-            <span className="sr-only">MS Dance Factory — Scuola di Danza Urban a Rho (Milano) di Marco Stra. </span>
+            <span className="sr-only">
+              MS Dance Factory — Scuola di Danza Urban a Rho (Milano) di Marco Stra.{" "}
+            </span>
             <span className="block">DANCE FIRST.</span>
             <span className="block">THINK LATER.</span>
             <span className="block">IT’S THE NATURAL ORDER.</span>
           </h1>
 
           <p className="mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg leading-relaxed">
-            A Rho, alle porte di Milano, uno spazio in cui passione, tecnica e personalità prendono forma. Corsi per ogni età e livello, insegnanti professionisti e percorsi che portano dalla sala al palcoscenico.
+            A Rho, alle porte di Milano, uno spazio in cui passione, tecnica e personalità prendono
+            forma. Corsi per ogni età e livello, insegnanti professionisti e percorsi che portano
+            dalla sala al palcoscenico.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -117,10 +132,12 @@ function Index() {
           </div>
 
           <div className="neon-border mt-10 max-w-2xl rounded-lg bg-card/70 p-5 backdrop-blur">
-            <p className="text-xs font-bold tracking-[0.25em] text-primary uppercase">Promo apertura</p>
+            <p className="text-xs font-bold tracking-[0.25em] text-primary uppercase">
+              Promo apertura
+            </p>
             <p className="mt-2 text-sm leading-relaxed text-foreground/90">
-              Lezioni di prova gratuite disponibili esclusivamente durante la prima settimana dell'anno
-              accademico. Lezioni successive su prenotazione a pagamento.
+              Lezioni di prova gratuite disponibili esclusivamente durante la prima settimana
+              dell'anno accademico. Lezioni successive su prenotazione a pagamento.
             </p>
           </div>
         </div>
@@ -131,12 +148,14 @@ function Index() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex items-center gap-3 text-primary">
             <Calendar className="h-5 w-5" />
-            <span className="text-xs font-semibold tracking-[0.3em] uppercase">Calendario settimanale</span>
+            <span className="text-xs font-semibold tracking-[0.3em] uppercase">
+              Calendario settimanale
+            </span>
           </div>
           <h2 className="display-title mt-4 text-4xl sm:text-5xl">Orari corsi</h2>
           <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-            Le lezioni si tengono dal lunedì al giovedì. Seleziona il giorno per vedere sala, orario e
-            insegnante.
+            Le lezioni si tengono dal lunedì al giovedì. Seleziona il giorno per vedere sala, orario
+            e insegnante.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-2">
@@ -185,10 +204,13 @@ function Index() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">Discipline</span>
+              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
+                Discipline
+              </span>
               <h2 className="display-title mt-2 text-4xl sm:text-5xl">16 modi di esprimerti</h2>
               <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-                Dall'energia dell'urban alla precisione classica, dai ritmi caraibici alle classi baby e ai percorsi dedicati alle donne.
+                Dall'energia dell'urban alla precisione classica, dai ritmi caraibici alle classi
+                baby e ai percorsi dedicati alle donne.
               </p>
             </div>
 
@@ -230,10 +252,14 @@ function Index() {
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
-                      <h3 className="display-title absolute bottom-3 left-4 text-2xl sm:text-3xl">{d.name}</h3>
+                      <h3 className="display-title absolute bottom-3 left-4 text-2xl sm:text-3xl">
+                        {d.name}
+                      </h3>
                     </div>
                     <div className="flex flex-1 flex-col justify-between p-5">
-                      <p className="text-sm leading-relaxed text-muted-foreground">{d.description}</p>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {d.description}
+                      </p>
                       <div className="mt-4 flex flex-wrap gap-1.5">
                         {d.levels.map((l) => (
                           <span
@@ -265,8 +291,9 @@ function Index() {
                 I Nostri Insegnanti
               </h2>
               <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-                Danzatori professionisti, coreografi televisivi e protagonisti della scena urban e accademica.
-                Scopri tutti i docenti della scuola e del percorso di alta formazione professionale.
+                Danzatori professionisti, coreografi televisivi e protagonisti della scena urban e
+                accademica. Scopri tutti i docenti della scuola e del percorso di alta formazione
+                professionale.
               </p>
             </div>
             <Link
@@ -295,7 +322,14 @@ function Index() {
                 A pochi minuti a piedi dalla M1 Rho Fiera
               </h3>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Raggiungerci è facilissimo: prendi la metropolitana <span className="font-semibold text-primary">M1 Rossa</span> fino al capolinea <span className="font-semibold text-foreground">Rho Fiera</span>, prendi l'uscita pedonale più vicina <span className="font-semibold text-foreground">MIND Accesso OVEST (Ex Cargo 6)</span> e segui il percorso fino alla scuola.
+                Raggiungerci è facilissimo: prendi la metropolitana{" "}
+                <span className="font-semibold text-primary">M1 Rossa</span> fino al capolinea{" "}
+                <span className="font-semibold text-foreground">Rho Fiera</span>, prendi l'uscita
+                pedonale più vicina{" "}
+                <span className="font-semibold text-foreground">
+                  MIND Accesso OVEST (Ex Cargo 6)
+                </span>{" "}
+                e segui il percorso fino alla scuola.
               </p>
             </div>
 
@@ -321,8 +355,12 @@ function Index() {
                 <TrainFront className="h-5 w-5" />
               </div>
               <div>
-                <span className="font-bold uppercase tracking-wider text-foreground">1. Uscita Metro più vicina</span>
-                <p className="mt-0.5 text-muted-foreground">MIND Accesso OVEST · Ex Cargo 6 (M1 Rho Fiera)</p>
+                <span className="font-bold uppercase tracking-wider text-foreground">
+                  1. Uscita Metro più vicina
+                </span>
+                <p className="mt-0.5 text-muted-foreground">
+                  MIND Accesso OVEST · Ex Cargo 6 (M1 Rho Fiera)
+                </p>
               </div>
             </div>
 
@@ -331,8 +369,12 @@ function Index() {
                 <Footprints className="h-5 w-5" />
               </div>
               <div>
-                <span className="font-bold uppercase tracking-wider text-foreground">2. Tragitto Pedonale</span>
-                <p className="mt-0.5 text-muted-foreground">Tragitto in piano · pochi minuti a piedi</p>
+                <span className="font-bold uppercase tracking-wider text-foreground">
+                  2. Tragitto Pedonale
+                </span>
+                <p className="mt-0.5 text-muted-foreground">
+                  Tragitto in piano · pochi minuti a piedi
+                </p>
               </div>
             </div>
 
@@ -341,8 +383,12 @@ function Index() {
                 <MapPin className="h-5 w-5" />
               </div>
               <div>
-                <span className="font-bold uppercase tracking-wider text-foreground">3. Arrivo in Sede</span>
-                <p className="mt-0.5 text-muted-foreground">Via Giuseppe di Vittorio, 2/b, Rho (MI)</p>
+                <span className="font-bold uppercase tracking-wider text-foreground">
+                  3. Arrivo in Sede
+                </span>
+                <p className="mt-0.5 text-muted-foreground">
+                  Via Giuseppe di Vittorio, 2/b, Rho (MI)
+                </p>
               </div>
             </div>
           </div>
@@ -368,8 +414,9 @@ function Index() {
           <div>
             <h2 className="display-title font-bold text-4xl sm:text-5xl">CONTACT US</h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Non sai quale corso scegliere? Ti aiutiamo a trovare il percorso più adatto al tuo livello e ai tuoi
-              obiettivi. Scrivici per informazioni su corsi, disponibilità e iscrizioni.
+              Non sai quale corso scegliere? Ti aiutiamo a trovare il percorso più adatto al tuo
+              livello e ai tuoi obiettivi. Scrivici per informazioni su corsi, disponibilità e
+              iscrizioni.
             </p>
 
             <ul className="mt-8 space-y-4 text-sm">
@@ -418,16 +465,23 @@ function Index() {
                 <div>
                   <span className="font-semibold text-foreground">Come raggiungerci?</span>
                   <p className="mt-0.5 text-muted-foreground leading-relaxed">
-                    Metropolitana M1 Rossa — Fermata Rho Fiera — Uscita MIND Accesso OVEST (Ex Cargo 6) + pochi minuti a piedi
+                    Metropolitana M1 Rossa — Fermata Rho Fiera — Uscita MIND Accesso OVEST (Ex Cargo
+                    6) + pochi minuti a piedi
                   </p>
                 </div>
               </li>
             </ul>
 
             <div className="neon-border mt-8 rounded-lg bg-card/60 p-5">
-              <p className="text-xs font-bold tracking-[0.25em] text-primary uppercase">Orari Direzione MSDF</p>
-              <p className="mt-2 text-sm text-foreground/90">Dal Lunedì al Giovedì dalle 15:30 alle 20:00.</p>
-              <p className="mt-1 text-xs text-muted-foreground">Venerdì, Sabato e Domenica chiuso.</p>
+              <p className="text-xs font-bold tracking-[0.25em] text-primary uppercase">
+                Orari Direzione MSDF
+              </p>
+              <p className="mt-2 text-sm text-foreground/90">
+                Dal Lunedì al Giovedì dalle 15:30 alle 20:00.
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Venerdì, Sabato e Domenica chiuso.
+              </p>
             </div>
           </div>
 
@@ -454,10 +508,15 @@ function Index() {
                   toast.success("Richiesta inviata! Ti ricontattiamo entro 24 ore.");
                   form.reset();
                 } else {
-                  toast.error(res.error || "Errore durante l'invio della richiesta. Riprova più tardi.");
+                  toast.error(
+                    res.error || "Errore durante l'invio della richiesta. Riprova più tardi.",
+                  );
                 }
-              } catch (err: any) {
-                toast.error(err?.message || "Si è verificato un errore di connessione. Riprova più tardi.");
+              } catch (err: unknown) {
+                toast.error(
+                  (err instanceof Error && err.message) ||
+                    "Si è verificato un errore di connessione. Riprova più tardi.",
+                );
               } finally {
                 setIsSubmitting(false);
               }
@@ -476,25 +535,49 @@ function Index() {
 
             <h3 className="display-title text-2xl">Richiedi informazioni</h3>
             <div className="mt-6 grid gap-4">
+              <label htmlFor="contact-nome" className="text-sm font-medium">
+                Nome e cognome
+              </label>
               <input
                 required
+                id="contact-nome"
+                type="text"
                 name="nome"
+                autoComplete="name"
+                maxLength={100}
                 placeholder="Nome e cognome"
                 className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
               />
+              <label htmlFor="contact-email" className="text-sm font-medium">
+                Email
+              </label>
               <input
                 required
+                id="contact-email"
                 type="email"
                 name="email"
+                autoComplete="email"
+                maxLength={150}
                 placeholder="Email"
                 className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
               />
+              <label htmlFor="contact-telefono" className="text-sm font-medium">
+                Telefono (opzionale)
+              </label>
               <input
+                id="contact-telefono"
+                type="tel"
                 name="telefono"
+                autoComplete="tel"
+                maxLength={30}
                 placeholder="Telefono (opzionale)"
                 className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
               />
+              <label htmlFor="contact-corso" className="text-sm font-medium">
+                Corso di interesse (opzionale)
+              </label>
               <select
+                id="contact-corso"
                 name="corso"
                 className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
                 defaultValue=""
@@ -506,8 +589,8 @@ function Index() {
                   new Set(
                     Object.values(schedule)
                       .flat()
-                      .map((l) => l.course.replace(/\s*\(\d+(?:-\d+|\+)?\)$/, ""))
-                  )
+                      .map((l) => l.course.replace(/\s*\(\d+(?:-\d+|\+)?\)$/, "")),
+                  ),
                 )
                   .sort()
                   .map((courseName) => (
@@ -517,15 +600,20 @@ function Index() {
                   ))}
                 <option value="prova">Prima settimana di prova</option>
               </select>
+              <label htmlFor="contact-messaggio" className="text-sm font-medium">
+                Il tuo messaggio
+              </label>
               <textarea
                 required
+                id="contact-messaggio"
                 name="messaggio"
+                maxLength={3000}
                 rows={4}
                 placeholder="Il tuo messaggio"
                 className="resize-none rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
               />
 
-              {/* Privacy Consent (GDPR Art. 13) */}
+              {/* Presa visione dell'informativa sulla privacy */}
               <div className="flex items-start gap-2.5 pt-1">
                 <input
                   type="checkbox"
@@ -534,12 +622,18 @@ function Index() {
                   name="privacy"
                   className="mt-0.5 h-4 w-4 rounded border-border text-primary focus:ring-primary cursor-pointer accent-primary shrink-0"
                 />
-                <label htmlFor="contact-privacy" className="text-xs text-muted-foreground leading-snug cursor-pointer select-none">
-                  Ho letto e compreso l'
-                  <Link to="/privacy" className="text-primary underline hover:text-primary/80 transition-colors mx-1 font-medium">
+                <label
+                  htmlFor="contact-privacy"
+                  className="text-xs text-muted-foreground leading-snug cursor-pointer select-none"
+                >
+                  Dichiaro di aver preso visione dell'
+                  <Link
+                    to="/privacy"
+                    className="text-primary underline hover:text-primary/80 transition-colors mx-1 font-medium"
+                  >
                     Informativa sulla Privacy
                   </Link>
-                  e acconsento al trattamento dei miei dati per ricevere risposta alla richiesta.
+                  .
                 </label>
               </div>
 
@@ -565,10 +659,7 @@ function Index() {
             </div>
           </form>
         </div>
-
-
       </section>
-
     </>
   );
 }

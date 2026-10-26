@@ -1,12 +1,28 @@
 import { createServerFn } from "@tanstack/react-start";
 import { Resend } from "resend";
-import { z } from "zod";
+import {
+  auditionFormSchema,
+  contactFormSchema,
+  type AuditionFormData,
+  type ContactFormData,
+} from "./contact-schema";
+import { getAdmissionsClosedResponse } from "./admissions";
+
+export {
+  auditionFormSchema,
+  contactFormSchema,
+  type AuditionFormData,
+  type ContactFormData,
+} from "./contact-schema";
 
 function getEnv(key: string): string | undefined {
   if (typeof process !== "undefined" && process.env?.[key]) {
     return process.env[key];
   }
-  if (typeof import.meta !== "undefined" && (import.meta as unknown as { env?: Record<string, string> }).env?.[key]) {
+  if (
+    typeof import.meta !== "undefined" &&
+    (import.meta as unknown as { env?: Record<string, string> }).env?.[key]
+  ) {
     return (import.meta as unknown as { env?: Record<string, string> }).env?.[key];
   }
   return undefined;
@@ -20,31 +36,6 @@ export function escapeHtml(str: string): string {
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
 }
-
-export const contactFormSchema = z.object({
-  nome: z.string().trim().min(1, "Il nome è obbligatorio").max(100, "Nome troppo lungo (max 100 caratteri)"),
-  email: z.string().trim().email("Inserisci un indirizzo email valido").max(150, "Email troppo lunga"),
-  telefono: z.string().trim().max(30, "Numero troppo lungo").optional(),
-  corso: z.string().trim().max(100).optional(),
-  messaggio: z.string().trim().min(1, "Il messaggio è obbligatorio").max(3000, "Messaggio troppo lungo (max 3000 caratteri)"),
-  bot_field: z.string().optional(),
-  privacy: z.boolean().optional(),
-});
-
-export type ContactFormData = z.infer<typeof contactFormSchema>;
-
-export const auditionFormSchema = z.object({
-  nome: z.string().trim().min(1, "Il nome è obbligatorio").max(100, "Nome troppo lungo (max 100 caratteri)"),
-  email: z.string().trim().email("Inserisci un indirizzo email valido").max(150, "Email troppo lunga"),
-  telefono: z.string().trim().min(1, "Il numero di telefono è obbligatorio").max(30, "Numero troppo lungo"),
-  esperienze: z.string().trim().max(3000, "Testo troppo lungo (max 3000 caratteri)").optional(),
-  isMinor: z.boolean().optional(),
-  genitoreContatto: z.string().trim().max(150, "Testo troppo lungo").optional(),
-  bot_field: z.string().optional(),
-  privacy: z.boolean().optional(),
-});
-
-export type AuditionFormData = z.infer<typeof auditionFormSchema>;
 
 export type ActionResponse = {
   success: boolean;
@@ -64,18 +55,25 @@ export const submitContactForm = createServerFn({ method: "POST" })
       const apiKey = getEnv("RESEND_API_KEY");
       if (!apiKey || apiKey === "re_your_api_key_here") {
         console.error(
-          "[MSDF Actions] RESEND_API_KEY is not configured. Please set a valid Resend API key in your .env or environment variables."
+          "[MSDF Actions] RESEND_API_KEY is not configured. Please set a valid Resend API key in your .env or environment variables.",
         );
         return {
           success: false,
-          error:
-            "Configurazione email incompleta. Inserisci la tua RESEND_API_KEY nel file .env per abilitare l'invio.",
+          error: "Invio temporaneamente non disponibile. Contattaci via email.",
         };
       }
 
       const resend = new Resend(apiKey);
       const recipient = getEnv("CONTACT_EMAIL_TO") || "msdancefactory2021@gmail.com";
       const sender = getEnv("CONTACT_EMAIL_FROM") || "Dance Factory <onboarding@resend.dev>";
+
+      if (process.env["NODE_ENV"] === "production" && sender.includes("onboarding@resend.dev")) {
+        console.error("[MSDF Actions] A verified production sender must be configured.");
+        return {
+          success: false,
+          error: "Invio temporaneamente non disponibile. Contattaci via email.",
+        };
+      }
 
       const courseLabel = data.corso || "Richiesta generale";
       const subject = `[Nuovo Contatto MSDF] ${data.nome} — ${courseLabel}`;
@@ -160,16 +158,16 @@ ${data.messaggio}
         console.error("[MSDF Actions] Resend send error:", error);
         return {
           success: false,
-          error: error.message || "Errore durante l'invio dell'email.",
+          error: "Errore durante l'invio del modulo. Riprova più tardi.",
         };
       }
 
       return { success: true };
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("[MSDF Actions] Exception sending contact email:", err);
       return {
         success: false,
-        error: err?.message || "Errore durante l'invio del modulo. Riprova più tardi.",
+        error: "Errore durante l'invio del modulo. Riprova più tardi.",
       };
     }
   });
@@ -177,6 +175,9 @@ ${data.messaggio}
 export const submitAuditionForm = createServerFn({ method: "POST" })
   .validator((data: AuditionFormData) => auditionFormSchema.parse(data))
   .handler(async ({ data }): Promise<ActionResponse> => {
+    const closedResponse = getAdmissionsClosedResponse();
+    if (closedResponse) return closedResponse;
+
     try {
       // Honeypot bot protection: se il campo invisibile è compilato da un bot, scarta silenziosamente
       if (data.bot_field && data.bot_field.trim() !== "") {
@@ -187,7 +188,7 @@ export const submitAuditionForm = createServerFn({ method: "POST" })
       const apiKey = getEnv("RESEND_API_KEY");
       if (!apiKey || apiKey === "re_your_api_key_here") {
         console.error(
-          "[MSDF Actions] RESEND_API_KEY is not configured. Please set a valid Resend API key in your .env or environment variables."
+          "[MSDF Actions] RESEND_API_KEY is not configured. Please set a valid Resend API key in your .env or environment variables.",
         );
         return {
           success: false,
@@ -289,12 +290,13 @@ ${data.esperienze || "Nessun percorso o esperienza aggiuntiva indicata."}
       }
 
       return { success: true };
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("[MSDF Actions] Exception sending audition email:", err);
       return {
         success: false,
-        error: err?.message || "Errore durante l'invio della candidatura. Riprova più tardi.",
+        error:
+          (err instanceof Error && err.message) ||
+          "Errore durante l'invio della candidatura. Riprova più tardi.",
       };
     }
   });
-

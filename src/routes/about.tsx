@@ -1,6 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useCallback, useEffect } from "react";
-import { Sparkles, Users, Award, Flame, Heart, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Trophy, Tv } from "lucide-react";
+import {
+  Sparkles,
+  Users,
+  Award,
+  Flame,
+  Heart,
+  ArrowRight,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Trophy,
+  Tv,
+} from "lucide-react";
 import useEmblaCarousel from "embla-carousel-react";
 import heroImg from "@/assets/hero.jpg";
 import marcostra from "@/assets/marcostra.jpeg";
@@ -12,7 +24,10 @@ const creditsList = [
   { event: "Irama", detail: "Concerto Stadio San Siro (Milano)" },
   { event: "Clara", detail: "Tour Live & Videoclip musicali" },
   { event: "Benji e Fede", detail: "Videoclip musicali ufficiali" },
-  { event: "Opening Act Star Internazionali", detail: "El Alfa, Beele, Nicky Jam, Gente de Zona, Anuel" },
+  {
+    event: "Opening Act Star Internazionali",
+    detail: "El Alfa, Beele, Nicky Jam, Gente de Zona, Anuel",
+  },
   { event: "RTL 102.5 Summer Hits", detail: "Arena di Verona" },
   { event: "Produzioni Sky & Mediaset", detail: "Show televisivi e corpi di ballo" },
 ];
@@ -50,9 +65,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:url", content: "https://www.msdancefactory.it/about" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [
-      { rel: "canonical", href: "https://www.msdancefactory.it/about" },
-    ],
+    links: [{ rel: "canonical", href: "https://www.msdancefactory.it/about" }],
   }),
   component: AboutPage,
 });
@@ -62,9 +75,7 @@ function AboutPage() {
   const [selectedTag, setSelectedTag] = useState<"Tutti" | StaffRole>("Tutti");
 
   const filteredStaff =
-    selectedTag === "Tutti"
-      ? staff
-      : staff.filter((member) => member.tags.includes(selectedTag));
+    selectedTag === "Tutti" ? staff : staff.filter((member) => member.tags.includes(selectedTag));
 
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
@@ -106,13 +117,16 @@ function AboutPage() {
             </p>
           </div>
           <h1 className="display-title neon-text max-w-4xl text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-[0.92] tracking-tight">
-            <span className="sr-only">Chi Siamo — MS Dance Factory Scuola di Danza a Rho (Milano) di Marco Stra. </span>
+            <span className="sr-only">
+              Chi Siamo — MS Dance Factory Scuola di Danza a Rho (Milano) di Marco Stra.{" "}
+            </span>
             IL MOVIMENTO È<br />
             LA NOSTRA VOCE.
           </h1>
           <p className="mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg leading-relaxed">
-            Una casa per chi vive la musica nel corpo. A Rho, alle porte di Milano, abbiamo creato uno
-            spazio libero, vibrante e professionale dove l'energia dell'hip-hop e delle danze urbane diventa arte.
+            Una casa per chi vive la musica nel corpo. A Rho, alle porte di Milano, abbiamo creato
+            uno spazio libero, vibrante e professionale dove l'energia dell'hip-hop e delle danze
+            urbane diventa arte.
           </p>
         </div>
       </section>
@@ -120,7 +134,9 @@ function AboutPage() {
       {/* Philosophy Banner */}
       <section className="border-y border-border/80 bg-card/40 py-12">
         <div className="mx-auto max-w-6xl px-5 text-center">
-          <p className="text-xs font-bold tracking-[0.35em] text-primary uppercase">La nostra filosofia</p>
+          <p className="text-xs font-bold tracking-[0.35em] text-primary uppercase">
+            La nostra filosofia
+          </p>
           <p className="display-title neon-text mt-3 text-3xl sm:text-5xl md:text-6xl tracking-wide">
             "DANCE FIRST. THINK LATER. IT’S THE NATURAL ORDER."
           </p>
@@ -133,18 +149,29 @@ function AboutPage() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
             <div>
-              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">La nostra storia</span>
-              <h2 className="display-title mt-4 text-4xl sm:text-5xl">Dalla passione alla realtà</h2>
+              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
+                La nostra storia
+              </span>
+              <h2 className="display-title mt-4 text-4xl sm:text-5xl">
+                Dalla passione alla realtà
+              </h2>
               <div className="mt-6 space-y-4 text-base text-muted-foreground leading-relaxed">
                 <p>
-                  <strong>MS Dance Factory</strong> nasce da un sogno e dalla determinazione del suo fondatore e direttore artistico{" "}
-                  <strong>Marco Stra</strong>: creare un luogo in cui la danza non fosse soltanto formazione, ma anche espressione, condivisione e opportunità.
+                  <strong>MS Dance Factory</strong> nasce da un sogno e dalla determinazione del suo
+                  fondatore e direttore artistico <strong>Marco Stra</strong>: creare un luogo in
+                  cui la danza non fosse soltanto formazione, ma anche espressione, condivisione e
+                  opportunità.
                 </p>
                 <p>
-                  Un progetto nato dalla passione per la danza urbana, con l'obiettivo di unire la preparazione tecnica delle migliori accademie all'energia, alla libertà e all'autenticità della cultura street.
+                  Un progetto nato dalla passione per la danza urbana, con l'obiettivo di unire la
+                  preparazione tecnica delle migliori accademie all'energia, alla libertà e
+                  all'autenticità della cultura street.
                 </p>
                 <p>
-                  Da un piccolo gruppo di allievi e insegnanti accomunati dalla stessa passione, MS Dance Factory è cresciuta fino a diventare una realtà di riferimento nel panorama della danza a Milano, accogliendo ogni anno centinaia di ballerini di tutte le età e livelli.
+                  Da un piccolo gruppo di allievi e insegnanti accomunati dalla stessa passione, MS
+                  Dance Factory è cresciuta fino a diventare una realtà di riferimento nel panorama
+                  della danza a Milano, accogliendo ogni anno centinaia di ballerini di tutte le età
+                  e livelli.
                 </p>
 
                 <div className="border-l-2 border-primary/70 pl-4 py-1 my-2">
@@ -154,10 +181,16 @@ function AboutPage() {
                 </div>
 
                 <p>
-                  È un luogo in cui il talento viene coltivato, valorizzato e accompagnato verso il mondo professionale. Attraverso la formazione, i percorsi accademici, le audizioni e le collaborazioni con importanti produzioni artistiche, offriamo ai nostri ballerini opportunità concrete di crescita e di lavoro.
+                  È un luogo in cui il talento viene coltivato, valorizzato e accompagnato verso il
+                  mondo professionale. Attraverso la formazione, i percorsi accademici, le audizioni
+                  e le collaborazioni con importanti produzioni artistiche, offriamo ai nostri
+                  ballerini opportunità concrete di crescita e di lavoro.
                 </p>
                 <p>
-                  Concerti, programmi televisivi, videoclip musicali, eventi internazionali, sfilate di moda e spettacoli dal vivo: esperienze che permettono ai nostri talenti di trasformare la passione in professione, condividendo il palco con grandi artisti e importanti brand.
+                  Concerti, programmi televisivi, videoclip musicali, eventi internazionali, sfilate
+                  di moda e spettacoli dal vivo: esperienze che permettono ai nostri talenti di
+                  trasformare la passione in professione, condividendo il palco con grandi artisti e
+                  importanti brand.
                 </p>
 
                 <div className="rounded-xl border border-primary/30 bg-primary/5 p-4 my-3">
@@ -170,33 +203,44 @@ function AboutPage() {
                 </div>
 
                 <p>
-                  Crediamo che ogni ballerino abbia un potenziale da esprimere e che il nostro compito sia fornirgli gli strumenti, la fiducia e le occasioni per farlo emergere.
+                  Crediamo che ogni ballerino abbia un potenziale da esprimere e che il nostro
+                  compito sia fornirgli gli strumenti, la fiducia e le occasioni per farlo emergere.
                 </p>
                 <p>
-                  Ogni giorno, nelle nostre sale, costruiamo molto più di semplici coreografie: formiamo artisti, creiamo legami e trasformiamo sogni in possibilità concrete.
+                  Ogni giorno, nelle nostre sale, costruiamo molto più di semplici coreografie:
+                  formiamo artisti, creiamo legami e trasformiamo sogni in possibilità concrete.
                 </p>
 
                 <p className="text-foreground font-medium pt-2">
-                  Perché MS Dance Factory non è soltanto un posto in cui imparare a ballare. È un posto in cui crescere, distinguersi e costruire il proprio futuro.
+                  Perché MS Dance Factory non è soltanto un posto in cui imparare a ballare. È un
+                  posto in cui crescere, distinguersi e costruire il proprio futuro.
                 </p>
               </div>
 
               <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-border pt-8">
                 <div>
                   <p className="display-title text-3xl sm:text-4xl text-primary">500+</p>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Allievi formati</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">
+                    Allievi formati
+                  </p>
                 </div>
                 <div>
                   <p className="display-title text-3xl sm:text-4xl text-primary">7+</p>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Discipline</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">
+                    Discipline
+                  </p>
                 </div>
                 <div>
                   <p className="display-title text-3xl sm:text-4xl text-primary">4</p>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Crew Agonistiche</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">
+                    Crew Agonistiche
+                  </p>
                 </div>
                 <div>
                   <p className="display-title text-3xl sm:text-4xl text-primary">2</p>
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">Sale attrezzate</p>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">
+                    Sale attrezzate
+                  </p>
                 </div>
               </div>
             </div>
@@ -211,11 +255,14 @@ function AboutPage() {
                   className="w-full object-cover aspect-[4/5]"
                 />
                 <div className="p-6 bg-gradient-to-t from-card via-card/90 to-card/60">
-                  <p className="text-xs font-bold tracking-widest text-primary uppercase">Direzione Artistica</p>
+                  <p className="text-xs font-bold tracking-widest text-primary uppercase">
+                    Direzione Artistica
+                  </p>
                   <h3 className="display-title text-2xl sm:text-3xl mt-1">Marco Stra</h3>
                   <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                    Coreografo, performer e mentore. Con anni di esperienza nel mondo dello spettacolo e delle competizioni
-                    internazionali, guida le crew della scuola e il programma accademico con rigore e visione.
+                    Coreografo, performer e mentore. Con anni di esperienza nel mondo dello
+                    spettacolo e delle competizioni internazionali, guida le crew della scuola e il
+                    programma accademico con rigore e visione.
                   </p>
                 </div>
               </div>
@@ -236,8 +283,9 @@ function AboutPage() {
                 Esperienze che hanno segnato il percorso
               </h2>
               <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-                Durante l'anno gli allievi e i performer MSDF partecipano attivamente a produzioni e progetti reali al fianco di star nazionali e internazionali.
-                Esperienze sul palco che trasformano la passione in professione.
+                Durante l'anno gli allievi e i performer MSDF partecipano attivamente a produzioni e
+                progetti reali al fianco di star nazionali e internazionali. Esperienze sul palco
+                che trasformano la passione in professione.
               </p>
             </div>
             <div className="flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-xs text-muted-foreground">
@@ -256,9 +304,7 @@ function AboutPage() {
                 <h3 className="display-title text-2xl mt-3 group-hover:text-primary transition-colors">
                   {item.event}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  {item.detail}
-                </p>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -267,11 +313,15 @@ function AboutPage() {
           <div className="mt-10 rounded-2xl border border-border bg-gradient-to-r from-card via-card/90 to-primary/10 p-8">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
-                <span className="text-xs font-bold tracking-widest text-primary uppercase">Appuntamento Annuale</span>
+                <span className="text-xs font-bold tracking-widest text-primary uppercase">
+                  Appuntamento Annuale
+                </span>
                 <h3 className="display-title text-3xl mt-1">Final Show Professionale</h3>
                 <p className="mt-2 text-sm text-muted-foreground max-w-2xl">
-                  Ogni anno gli allievi salgono sul palco per una grande produzione teatrale con scenografie, luci, regia audio di livello assoluto
-                  davanti a migliaia di spettatori. Un traguardo indimenticabile che celebra il talento e segna l'avvio della carriera.
+                  Ogni anno gli allievi salgono sul palco per una grande produzione teatrale con
+                  scenografie, luci, regia audio di livello assoluto davanti a migliaia di
+                  spettatori. Un traguardo indimenticabile che celebra il talento e segna l'avvio
+                  della carriera.
                 </p>
               </div>
               <span className="rounded-full bg-primary/20 border border-primary/40 px-5 py-2 text-xs font-bold text-primary uppercase tracking-widest shrink-0">
@@ -286,10 +336,13 @@ function AboutPage() {
       <section className="border-t border-border py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-5">
           <div className="text-center max-w-2xl mx-auto">
-            <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">I nostri pilastri</span>
+            <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
+              I nostri pilastri
+            </span>
             <h2 className="display-title mt-4 text-4xl sm:text-5xl">Cosa ci guida ogni giorno</h2>
             <p className="mt-4 text-sm sm:text-base text-muted-foreground">
-              Non insegniamo solo sequenze di passi. Costruiamo consapevolezza, forza mentale e senso di comunità.
+              Non insegniamo solo sequenze di passi. Costruiamo consapevolezza, forza mentale e
+              senso di comunità.
             </p>
           </div>
 
@@ -298,7 +351,8 @@ function AboutPage() {
               <Flame className="h-8 w-8 text-primary" />
               <h3 className="display-title text-2xl mt-4">Passione Pura</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                L'amore viscerale per il ritmo e il freestyle. Ballare senza filtri, tirando fuori la propria verità interiore.
+                L'amore viscerale per il ritmo e il freestyle. Ballare senza filtri, tirando fuori
+                la propria verità interiore.
               </p>
             </div>
 
@@ -306,7 +360,8 @@ function AboutPage() {
               <Award className="h-8 w-8 text-primary" />
               <h3 className="display-title text-2xl mt-4">Tecnica Rigorosa</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Dallo studio del peso corporeo alle isolazioni e al timing musicale: la libertà sul palco nasce dal controllo tecnico.
+                Dallo studio del peso corporeo alle isolazioni e al timing musicale: la libertà sul
+                palco nasce dal controllo tecnico.
               </p>
             </div>
 
@@ -314,7 +369,8 @@ function AboutPage() {
               <Users className="h-8 w-8 text-primary" />
               <h3 className="display-title text-2xl mt-4">Community & Crew</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Una seconda famiglia. Sostegno reciproco, condivisione e crescita insieme dentro e fuori la sala prove.
+                Una seconda famiglia. Sostegno reciproco, condivisione e crescita insieme dentro e
+                fuori la sala prove.
               </p>
             </div>
 
@@ -322,7 +378,8 @@ function AboutPage() {
               <Sparkles className="h-8 w-8 text-primary" />
               <h3 className="display-title text-2xl mt-4">Palco & Opportunità</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Showcase, contest, videoclip ed eventi dal vivo: percorsi reali che collegano l'allenamento al mondo professionale.
+                Showcase, contest, videoclip ed eventi dal vivo: percorsi reali che collegano
+                l'allenamento al mondo professionale.
               </p>
             </div>
           </div>
@@ -337,11 +394,13 @@ function AboutPage() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">I Nostri Maestri</span>
+              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
+                I Nostri Maestri
+              </span>
               <h2 className="display-title mt-2 text-4xl sm:text-5xl">Il Corpo Docenti</h2>
               <p className="mt-3 max-w-xl text-sm text-muted-foreground">
-                Professionisti della scena urban, performer televisivi e maestri accademici.
-                Filtra per visualizzare i docenti della scuola aperta a tutti o del percorso accademico.
+                Professionisti della scena urban, performer televisivi e maestri accademici. Filtra
+                per visualizzare i docenti della scuola aperta a tutti o del percorso accademico.
               </p>
             </div>
 
@@ -349,9 +408,7 @@ function AboutPage() {
             <div className="flex flex-wrap gap-2 sm:justify-end">
               {(["Tutti", "Scuola", "Accademia"] as const).map((tag) => {
                 const count =
-                  tag === "Tutti"
-                    ? staff.length
-                    : staff.filter((s) => s.tags.includes(tag)).length;
+                  tag === "Tutti" ? staff.length : staff.filter((s) => s.tags.includes(tag)).length;
                 const isSelected = selectedTag === tag;
                 return (
                   <button
@@ -449,7 +506,8 @@ function AboutPage() {
             Pronto a entrare nella nostra <span className="neon-text">Factory</span>?
           </h2>
           <p className="mt-6 text-base text-muted-foreground sm:text-lg max-w-xl mx-auto">
-            Vieni a conoscerci di persona nella nostra sede a Rho. Scopri i corsi attivi, il percorso accademico o fissa un colloquio conoscitivo.
+            Vieni a conoscerci di persona nella nostra sede a Rho. Scopri i corsi attivi, il
+            percorso accademico o fissa un colloquio conoscitivo.
           </p>
           <div className="mt-9 flex flex-wrap justify-center items-center gap-4">
             <Link

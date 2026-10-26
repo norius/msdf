@@ -11,10 +11,7 @@ interface BackgroundLogoProps {
  * throughout the entire page during scrolling and navigation.
  * Pulses infinitely with a 5s cycle.
  */
-export function BackgroundLogo({
-  className = "",
-  imageClassName = "",
-}: BackgroundLogoProps) {
+export function BackgroundLogo({ className = "", imageClassName = "" }: BackgroundLogoProps) {
   return (
     <div
       aria-hidden="true"
