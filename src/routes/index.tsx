@@ -20,6 +20,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import heroImg from "@/assets/hero.jpg";
 import { days, schedule, disciplines, type Day } from "@/components/dance/data";
 import { submitContactForm } from "@/lib/actions";
+import { BUSINESS } from "@/lib/business";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -117,15 +118,17 @@ function Index() {
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <button
+              type="button"
               onClick={() => scrollToId("corsi")}
-              className="neon-glow group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold tracking-widest text-primary-foreground uppercase transition-transform hover:scale-105 cursor-pointer"
+              className="neon-glow group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold tracking-widest text-primary-foreground uppercase transition-transform hover:scale-105 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Scopri i nostri corsi
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
             <button
+              type="button"
               onClick={() => scrollToId("orari")}
-              className="rounded-full border border-border px-7 py-4 text-sm font-bold tracking-widest uppercase transition-colors hover:bg-secondary cursor-pointer"
+              className="rounded-full border border-border px-7 py-4 text-sm font-bold tracking-widest uppercase transition-colors hover:bg-secondary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               Orario corsi
             </button>
@@ -162,11 +165,13 @@ function Index() {
             {days.map((day) => (
               <button
                 key={day}
+                type="button"
+                aria-pressed={activeDay === day}
                 onClick={() => setActiveDay(day)}
                 className={
                   activeDay === day
-                    ? "neon-glow rounded-full bg-primary px-6 py-3 text-xs font-bold tracking-widest text-primary-foreground uppercase"
-                    : "rounded-full border border-border bg-card px-6 py-3 text-xs font-bold tracking-widest text-muted-foreground uppercase transition-colors hover:text-foreground"
+                    ? "neon-glow rounded-full bg-primary px-6 py-3 text-xs font-bold tracking-widest text-primary-foreground uppercase cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    : "rounded-full border border-border bg-card px-6 py-3 text-xs font-bold tracking-widest text-muted-foreground uppercase transition-colors hover:text-foreground cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 }
               >
                 {day}
@@ -217,15 +222,17 @@ function Index() {
             {/* Carousel Arrows */}
             <div className="flex items-center gap-2 sm:justify-end">
               <button
+                type="button"
                 onClick={scrollPrev}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-all hover:border-primary/60 hover:text-foreground hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-all hover:border-primary/60 hover:text-foreground hover:scale-105 active:scale-95 cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 aria-label="Disciplina precedente"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
               <button
+                type="button"
                 onClick={scrollNext}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-all hover:border-primary/60 hover:text-foreground hover:scale-105 active:scale-95 cursor-pointer shadow-sm"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-muted-foreground transition-all hover:border-primary/60 hover:text-foreground hover:scale-105 active:scale-95 cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                 aria-label="Disciplina successiva"
               >
                 <ChevronRight className="h-5 w-5" />
@@ -308,8 +315,8 @@ function Index() {
         </div>
       </section>
 
-      {/* Mappa Interattiva & Percorso a Piedi */}
-      <div className="mx-auto mt-12 sm:mt-16 max-w-6xl px-5">
+      {/* Percorso a Piedi & Static Map Facade (Zero-Cookie GDPR) */}
+      <section aria-labelledby="metro-heading" className="mx-auto mt-12 sm:mt-16 max-w-6xl px-5">
         <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
           {/* Header del Percorso */}
           <div className="flex flex-col gap-5 border-b border-border bg-card/90 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
@@ -318,9 +325,9 @@ function Index() {
                 <TrainFront className="h-3.5 w-3.5" />
                 Percorso Rapido dalla Metro
               </div>
-              <h3 className="display-title text-2xl sm:text-3xl lg:text-4xl mt-3">
+              <h2 id="metro-heading" className="display-title text-2xl sm:text-3xl lg:text-4xl mt-3">
                 A pochi minuti a piedi dalla M1 Rho Fiera
-              </h3>
+              </h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 Raggiungerci è facilissimo: prendi la metropolitana{" "}
                 <span className="font-semibold text-primary">M1 Rossa</span> fino al capolinea{" "}
@@ -336,10 +343,10 @@ function Index() {
             {/* Pulsante Navigatore */}
             <div className="shrink-0">
               <a
-                href="https://www.google.com/maps/dir/?api=1&origin=45.522008737905146,9.08798205386315&destination=Via+Giuseppe+di+Vittorio+2b+Rho&travelmode=walking"
+                href={BUSINESS.directions.walkingNavigatorUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="neon-glow inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-xs font-bold tracking-widest text-primary-foreground uppercase transition-transform hover:scale-105 active:scale-95 shadow-lg"
+                className="neon-glow inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-xs font-bold tracking-widest text-primary-foreground uppercase transition-transform hover:scale-105 active:scale-95 shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <Navigation className="h-4 w-4" />
                 Avvia navigatore a piedi
@@ -386,27 +393,37 @@ function Index() {
                 <span className="font-bold uppercase tracking-wider text-foreground">
                   3. Arrivo in Sede
                 </span>
-                <p className="mt-0.5 text-muted-foreground">
-                  Via Giuseppe di Vittorio, 2/b, Rho (MI)
-                </p>
+                <p className="mt-0.5 text-muted-foreground">{BUSINESS.address.full}</p>
               </div>
             </div>
           </div>
 
-          {/* Iframe Google Maps con percorso evidenziato */}
-          <div className="relative min-h-[420px] w-full bg-secondary/30">
-            <iframe
-              title="Percorso a piedi da MIND Accesso OVEST a MS Dance Factory"
-              src="https://maps.google.com/maps?saddr=45.522008737905146,9.08798205386315&daddr=Via+Giuseppe+di+Vittorio+2b+Rho&dirflg=w&output=embed"
-              width="100%"
-              height="420"
-              className="w-full border-0 grayscale contrast-125 opacity-90 transition-all duration-500 hover:grayscale-0 hover:opacity-100"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          {/* Static Map Facade (nessun cookie o trasferimento IP verso Google al caricamento pagina) */}
+          <div className="relative min-h-[320px] w-full bg-card/60 p-8 text-center flex flex-col items-center justify-center">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 text-primary mb-4">
+              <MapPin className="h-6 w-6" />
+            </div>
+            <h3 className="display-title text-2xl sm:text-3xl text-foreground">
+              Raggiungi la Nostra Sede
+            </h3>
+            <p className="mt-2 text-sm text-muted-foreground max-w-md leading-relaxed">
+              {BUSINESS.address.full}
+              <br />A 5 minuti a piedi da <strong>M1 Rho Fiera</strong> (Uscita MIND Accesso
+              Ovest)
+            </p>
+            <a
+              href={BUSINESS.directions.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="neon-glow mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-primary-foreground transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <Navigation className="h-4 w-4" />
+              Apri percorso a piedi su Google Maps
+              <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+            </a>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Contatti */}
       <section id="contatti" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
@@ -423,30 +440,30 @@ function Index() {
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <a
-                  href="https://maps.app.goo.gl/yudyumBDX7iy22x68"
+                  href={BUSINESS.directions.placeShortUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-primary cursor-pointer"
+                  className="transition-colors hover:text-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
                 >
-                  Via Giuseppe di Vittorio, 2/b, 20017 Rho MI
+                  {BUSINESS.address.full}
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <a
-                  href="tel:+393808676338"
-                  className="transition-colors hover:text-primary cursor-pointer"
+                  href={BUSINESS.phoneHref}
+                  className="transition-colors hover:text-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
                 >
-                  +39 380 867 6338
+                  {BUSINESS.phone}
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <a
-                  href="mailto:msdancefactory2021@gmail.com"
-                  className="transition-colors hover:text-primary cursor-pointer"
+                  href={BUSINESS.emailHref}
+                  className="transition-colors hover:text-primary cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
                 >
-                  msdancefactory2021@gmail.com
+                  {BUSINESS.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
@@ -546,7 +563,7 @@ function Index() {
                 autoComplete="name"
                 maxLength={100}
                 placeholder="Nome e cognome"
-                className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
+                className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/40"
               />
               <label htmlFor="contact-email" className="text-sm font-medium">
                 Email
@@ -559,7 +576,7 @@ function Index() {
                 autoComplete="email"
                 maxLength={150}
                 placeholder="Email"
-                className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
+                className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/40"
               />
               <label htmlFor="contact-telefono" className="text-sm font-medium">
                 Telefono (opzionale)
@@ -571,7 +588,7 @@ function Index() {
                 autoComplete="tel"
                 maxLength={30}
                 placeholder="Telefono (opzionale)"
-                className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
+                className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/40"
               />
               <label htmlFor="contact-corso" className="text-sm font-medium">
                 Corso di interesse (opzionale)
@@ -579,7 +596,7 @@ function Index() {
               <select
                 id="contact-corso"
                 name="corso"
-                className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
+                className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/40"
                 defaultValue=""
               >
                 <option value="" disabled>
@@ -610,7 +627,7 @@ function Index() {
                 maxLength={3000}
                 rows={4}
                 placeholder="Il tuo messaggio"
-                className="resize-none rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
+                className="resize-none rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/40"
               />
 
               {/* Presa visione dell'informativa sulla privacy */}

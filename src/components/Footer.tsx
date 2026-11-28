@@ -1,5 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin, Mail, ShieldCheck } from "lucide-react";
+import { MapPin, Mail, Phone, ShieldCheck } from "lucide-react";
+import { BUSINESS } from "@/lib/business";
+
+const focusRingClass =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm";
 
 export function Footer() {
   return (
@@ -8,75 +12,99 @@ export function Footer() {
         {/* Brand */}
         <Link
           to="/"
-          className="hover:opacity-90 transition-opacity inline-flex flex-col items-center"
+          className={`hover:opacity-90 transition-opacity inline-flex flex-col items-center ${focusRingClass}`}
         >
           <p className="display-title text-2xl text-foreground">MS DANCE FACTORY</p>
-          <p className="neon-text font-signature text-lg italic -mt-1">Marco Stra</p>
+          <p className="neon-text font-signature text-lg italic -mt-1">{BUSINESS.director}</p>
         </Link>
 
         {/* Quick Links */}
-        <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium">
-          <Link to="/" className="hover:text-foreground transition-colors">
+        <nav
+          aria-label="Menu secondario"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium"
+        >
+          <Link to="/" className={`hover:text-foreground transition-colors ${focusRingClass}`}>
             Home
           </Link>
-          <Link to="/about" className="hover:text-foreground transition-colors">
+          <Link to="/about" className={`hover:text-foreground transition-colors ${focusRingClass}`}>
             Chi Siamo
           </Link>
-          <Link to="/about" hash="staff" className="hover:text-foreground transition-colors">
+          <Link
+            to="/about"
+            hash="staff"
+            className={`hover:text-foreground transition-colors ${focusRingClass}`}
+          >
             Docenti
           </Link>
-          <Link to="/accademia" className="hover:text-foreground transition-colors">
+          <Link
+            to="/accademia"
+            className={`hover:text-foreground transition-colors ${focusRingClass}`}
+          >
             Academy Casting
           </Link>
-          <Link to="/shop" className="hover:text-foreground transition-colors">
+          <Link to="/shop" className={`hover:text-foreground transition-colors ${focusRingClass}`}>
             Official Shop
           </Link>
           <Link
             to="/privacy"
-            className="text-foreground/90 hover:text-primary transition-colors inline-flex items-center gap-1 font-semibold"
+            className={`text-foreground/90 hover:text-primary transition-colors inline-flex items-center gap-1 font-semibold ${focusRingClass}`}
           >
             <ShieldCheck className="h-3.5 w-3.5 text-primary" />
             Privacy & Cookie Policy
           </Link>
         </nav>
 
-        {/* Dati Fiscali e Sede Legale (Obbligo di legge italiana D.P.R. 633/1972) */}
-        <div className="max-w-2xl space-y-1.5 border-t border-border/60 pt-6 text-[11px] leading-relaxed text-muted-foreground/80">
+        {/* Dati Fiscali e Sede (Art. 35 D.P.R. 633/1972) */}
+        <div className="max-w-2xl space-y-1.5 border-t border-border/60 pt-6 text-xs leading-relaxed text-foreground/80">
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span className="font-semibold text-foreground/90">MS Dance Factory</span>
-            <span>•</span>
+            <span className="font-semibold text-foreground">{BUSINESS.name}</span>
+            <span aria-hidden="true">•</span>
             <span>
               Partita IVA:{" "}
-              <strong className="font-mono text-foreground/90 tracking-wider">11939370968</strong>
+              <strong className="font-mono text-foreground tracking-wider">
+                {BUSINESS.vatNumber}
+              </strong>
             </span>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <span>
               Codice Fiscale:{" "}
-              <strong className="font-mono text-foreground/90 tracking-wider">11939370968</strong>
+              <strong className="font-mono text-foreground tracking-wider">
+                {BUSINESS.taxCode}
+              </strong>
             </span>
           </p>
 
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <span className="inline-flex items-center gap-1">
-              <MapPin className="h-3 w-3 text-primary shrink-0" />
-              Sede: Via Giuseppe Di Vittorio 2/B, 20017 Rho (Milano)
+              <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
+              Sede: {BUSINESS.address.full}
             </span>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <span className="inline-flex items-center gap-1">
-              <Mail className="h-3 w-3 text-primary shrink-0" />
+              <Phone className="h-3.5 w-3.5 text-primary shrink-0" />
               <a
-                href="mailto:msdancefactory2021@gmail.com"
-                className="hover:underline text-foreground/80"
+                href={BUSINESS.phoneHref}
+                className={`hover:underline text-foreground/90 ${focusRingClass}`}
               >
-                msdancefactory2021@gmail.com
+                {BUSINESS.phone}
+              </a>
+            </span>
+            <span aria-hidden="true">•</span>
+            <span className="inline-flex items-center gap-1">
+              <Mail className="h-3.5 w-3.5 text-primary shrink-0" />
+              <a
+                href={BUSINESS.emailHref}
+                className={`hover:underline text-foreground/90 ${focusRingClass}`}
+              >
+                {BUSINESS.email}
               </a>
             </span>
           </p>
         </div>
 
         {/* Copyright */}
-        <p className="text-[11px] text-muted-foreground/60">
-          © {new Date().getFullYear()} MS Dance Factory — Tutti i diritti riservati.
+        <p className="text-xs text-muted-foreground">
+          © {new Date().getFullYear()} {BUSINESS.name} — Tutti i diritti riservati.
         </p>
       </div>
     </footer>

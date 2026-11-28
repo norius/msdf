@@ -15,6 +15,7 @@ import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Toaster } from "../components/ui/sonner";
 import { BackgroundLogo } from "../components/BackgroundLogo";
+import { BUSINESS } from "@/lib/business";
 
 function NotFoundComponent() {
   return (
@@ -78,8 +79,8 @@ const schemaJsonLd = {
   "@graph": [
     {
       "@type": ["DanceSchool", "SportsActivityLocation", "EducationalOrganization"],
-      "@id": "https://www.msdancefactory.it/#organization",
-      name: "MS Dance Factory",
+      "@id": `${BUSINESS.siteUrl}/#organization`,
+      name: BUSINESS.name,
       alternateName: [
         "MSDF",
         "MS Dance Factory Rho",
@@ -87,20 +88,20 @@ const schemaJsonLd = {
         "MS Dance Factory Marco Stra",
         "Scuola Danza Rho",
       ],
-      url: "https://www.msdancefactory.it",
-      logo: "https://www.msdancefactory.it/favicon.ico",
+      url: BUSINESS.siteUrl,
+      logo: `${BUSINESS.siteUrl}/favicon.ico`,
       description:
         "Scuola di danza urban e accademia professionale a Rho (Milano) diretta da Marco Stra. Corsi per ogni livello di Hip Hop, Heels, Dancehall, Afro, Vogueing, Danza Moderna e Academy triennale.",
-      telephone: "+39 347 000 0000",
-      email: "msdancefactory2021@gmail.com",
+      telephone: BUSINESS.phone,
+      email: BUSINESS.email,
       priceRange: "€€",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Via Giuseppe Di Vittorio 2/B",
-        addressLocality: "Rho",
-        addressRegion: "MI",
-        postalCode: "20017",
-        addressCountry: "IT",
+        streetAddress: BUSINESS.address.street,
+        addressLocality: BUSINESS.address.city,
+        addressRegion: BUSINESS.address.region,
+        postalCode: BUSINESS.address.postalCode,
+        addressCountry: BUSINESS.address.country,
       },
       geo: {
         "@type": "GeoCoordinates",
