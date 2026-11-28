@@ -30,15 +30,14 @@ export const Route = createFileRoute("/shop")({
       },
       {
         property: "og:description",
-        content: "Vetrina ufficiale streetwear e dance gear per allievi e supporter della MS Dance Factory a Rho. Campionario ed informazioni presso la sede.",
+        content:
+          "Vetrina ufficiale streetwear e dance gear per allievi e supporter della MS Dance Factory a Rho. Campionario ed informazioni presso la sede.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://www.msdancefactory.it/shop" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [
-      { rel: "canonical", href: "https://www.msdancefactory.it/shop" },
-    ],
+    links: [{ rel: "canonical", href: "https://www.msdancefactory.it/shop" }],
   }),
   component: ShopPage,
 });
@@ -68,9 +67,7 @@ const products: Product[] = [
     description:
       "Felpa oversize con cappuccio in french terry nero premium. Logo centrale MS Dance Factory con accenti neon, tasca marsupio e claim iconico 'DANCE FIRST. THINK LATER.' serigrafato lungo la manica.",
     image: felpaImg,
-    colors: [
-      { name: "Nero", colorClass: "bg-neutral-900", borderClass: "border-neutral-600" },
-    ],
+    colors: [{ name: "Nero", colorClass: "bg-neutral-900", borderClass: "border-neutral-600" }],
   },
   {
     id: "tee-classic-msdf",
@@ -80,9 +77,7 @@ const products: Product[] = [
     description:
       "T-shirt girocollo in 100% cotone pettinato pesante con fit contemporaneo. Logo ufficiale MS Dance Factory sul petto con dettagli in rosso fuoco.",
     image: magliettaImg,
-    colors: [
-      { name: "Nero", colorClass: "bg-neutral-900", borderClass: "border-neutral-600" },
-    ],
+    colors: [{ name: "Nero", colorClass: "bg-neutral-900", borderClass: "border-neutral-600" }],
   },
   {
     id: "top-crop-msdf",
@@ -105,9 +100,7 @@ const products: Product[] = [
     description:
       "Pantalone tuta oversize dal fit baggy a gamba larga, con elastico arricciato in vita, coulisse regolabile e lettering MSDANCEFACTORY serigrafato a contrasto.",
     image: pantaloneImg,
-    colors: [
-      { name: "Nero", colorClass: "bg-neutral-900", borderClass: "border-neutral-600" },
-    ],
+    colors: [{ name: "Nero", colorClass: "bg-neutral-900", borderClass: "border-neutral-600" }],
   },
   {
     id: "bag-urban-duffle",
@@ -126,7 +119,7 @@ const products: Product[] = [
 
 function ProductCard({ product }: { product: Product }) {
   const [selectedColor, setSelectedColor] = useState<ProductColor | null>(
-    product.colors?.[0] ?? null
+    product.colors?.[0] ?? null,
   );
 
   return (
@@ -154,11 +147,9 @@ function ProductCard({ product }: { product: Product }) {
         <h3 className="display-title text-2xl group-hover:text-primary transition-colors">
           {product.name}
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          {product.description}
-        </p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{product.description}</p>
       </div>
-    </article >
+    </article>
   );
 }
 
@@ -166,9 +157,7 @@ function ShopPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   const filteredProducts =
-    selectedCategory === "all"
-      ? products
-      : products.filter((p) => p.category === selectedCategory);
+    selectedCategory === "all" ? products : products.filter((p) => p.category === selectedCategory);
 
   return (
     <>
@@ -194,7 +183,9 @@ function ShopPage() {
             DANCE GEAR
           </h1>
           <p className="mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg leading-relaxed">
-            Vetrina ufficiale della collezione MS Dance Factory. Capi dal taglio streetwear contemporaneo e accessori pensati per le sessioni in sala. Per informazioni su taglie, campionario e disponibilità, vieni a trovarci direttamente al desk della scuola a Rho.
+            Vetrina ufficiale della collezione MS Dance Factory. Capi dal taglio streetwear
+            contemporaneo e accessori pensati per le sessioni in sala. Per informazioni su taglie,
+            campionario e disponibilità, vieni a trovarci direttamente al desk della scuola a Rho.
           </p>
         </div>
       </section>
@@ -229,7 +220,9 @@ function ShopPage() {
                 Vetrina Ufficiale MSDF — Informazioni in Sede
               </h3>
               <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                Questa pagina funge da vetrina espositiva della nostra collezione. Per conoscere disponibilità, dettagli, verificare le taglie e richiedere informazioni, passa a trovarci al desk della scuola.
+                Questa pagina funge da vetrina espositiva della nostra collezione. Per conoscere
+                disponibilità, dettagli, verificare le taglie e richiedere informazioni, passa a
+                trovarci al desk della scuola.
               </p>
             </div>
           </div>
@@ -247,7 +240,9 @@ function ShopPage() {
         <div className="mx-auto max-w-6xl px-5">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">Vetrina Capi</span>
+              <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
+                Vetrina Capi
+              </span>
               <h2 className="display-title mt-2 text-4xl sm:text-5xl">I Capi della Collezione</h2>
             </div>
 
@@ -284,29 +279,41 @@ function ShopPage() {
           </div>
 
           {/* How to purchase / info card */}
-          <div id="info-sede" className="neon-border mt-16 rounded-2xl bg-card/70 p-8 backdrop-blur">
+          <div
+            id="info-sede"
+            className="neon-border mt-16 rounded-2xl bg-card/70 p-8 backdrop-blur"
+          >
             <div className="grid gap-6 md:grid-cols-3">
               <div>
-                <span className="text-xs font-bold tracking-widest text-primary uppercase">01. Prova in sede</span>
+                <span className="text-xs font-bold tracking-widest text-primary uppercase">
+                  01. Prova in sede
+                </span>
                 <h4 className="display-title text-xl mt-2">Campionario disponibile</h4>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  I capi della collezione sono esposti nella hall della scuola: puoi vederli da vicino, toccare con mano la qualità del tessuto e verificare la vestibilità.
+                  I capi della collezione sono esposti nella hall della scuola: puoi vederli da
+                  vicino, toccare con mano la qualità del tessuto e verificare la vestibilità.
                 </p>
               </div>
 
               <div>
-                <span className="text-xs font-bold tracking-widest text-primary uppercase">02. Informazioni al Desk</span>
+                <span className="text-xs font-bold tracking-widest text-primary uppercase">
+                  02. Informazioni al Desk
+                </span>
                 <h4 className="display-title text-xl mt-2">Chiedi in segreteria</h4>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Per conoscere tutti i dettagli, chiedere informazioni sulle taglie disponibili o richiedere il tuo capo, vieni a trovarci alla segreteria della scuola a Rho.
+                  Per conoscere tutti i dettagli, chiedere informazioni sulle taglie disponibili o
+                  richiedere il tuo capo, vieni a trovarci alla segreteria della scuola a Rho.
                 </p>
               </div>
 
               <div>
-                <span className="text-xs font-bold tracking-widest text-primary uppercase">03. Supporta le Crew</span>
+                <span className="text-xs font-bold tracking-widest text-primary uppercase">
+                  03. Supporta le Crew
+                </span>
                 <h4 className="display-title text-xl mt-2">Progetto Dance Factory</h4>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Indossare il merchandising ufficiale contribuisce a sostenere la scuola e a finanziare le trasferte e le competizioni delle nostre crew agonistiche.
+                  Indossare il merchandising ufficiale contribuisce a sostenere la scuola e a
+                  finanziare le trasferte e le competizioni delle nostre crew agonistiche.
                 </p>
               </div>
             </div>
@@ -314,9 +321,13 @@ function ShopPage() {
             <div className="mt-8 pt-6 border-t border-border/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
               <div className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-primary shrink-0" />
-                <span>Ci trovi in <strong>Via Giuseppe Di Vittorio 2/B, 20017 Rho (Milano)</strong></span>
+                <span>
+                  Ci trovi in <strong>Via Giuseppe Di Vittorio 2/B, 20017 Rho (Milano)</strong>
+                </span>
               </div>
-              <span className="font-semibold text-foreground/80">MS Dance Factory • Direzione & Segreteria</span>
+              <span className="font-semibold text-foreground/80">
+                MS Dance Factory • Direzione & Segreteria
+              </span>
             </div>
           </div>
         </div>

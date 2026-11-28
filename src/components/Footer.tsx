@@ -6,7 +6,10 @@ export function Footer() {
     <footer className="border-t border-border/80 bg-card/40 py-12 text-center text-xs text-muted-foreground">
       <div className="mx-auto max-w-6xl px-5 flex flex-col items-center gap-6">
         {/* Brand */}
-        <Link to="/" className="hover:opacity-90 transition-opacity inline-flex flex-col items-center">
+        <Link
+          to="/"
+          className="hover:opacity-90 transition-opacity inline-flex flex-col items-center"
+        >
           <p className="display-title text-2xl text-foreground">MS DANCE FACTORY</p>
           <p className="neon-text font-signature text-lg italic -mt-1">Marco Stra</p>
         </Link>
@@ -42,9 +45,15 @@ export function Footer() {
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <span className="font-semibold text-foreground/90">MS Dance Factory</span>
             <span>•</span>
-            <span>Partita IVA: <strong className="font-mono text-foreground/90 tracking-wider">11939370968</strong></span>
+            <span>
+              Partita IVA:{" "}
+              <strong className="font-mono text-foreground/90 tracking-wider">11939370968</strong>
+            </span>
             <span>•</span>
-            <span>Codice Fiscale: <strong className="font-mono text-foreground/90 tracking-wider">11939370968</strong></span>
+            <span>
+              Codice Fiscale:{" "}
+              <strong className="font-mono text-foreground/90 tracking-wider">11939370968</strong>
+            </span>
           </p>
 
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
@@ -55,7 +64,10 @@ export function Footer() {
             <span>•</span>
             <span className="inline-flex items-center gap-1">
               <Mail className="h-3 w-3 text-primary shrink-0" />
-              <a href="mailto:msdancefactory2021@gmail.com" className="hover:underline text-foreground/80">
+              <a
+                href="mailto:msdancefactory2021@gmail.com"
+                className="hover:underline text-foreground/80"
+              >
                 msdancefactory2021@gmail.com
               </a>
             </span>
@@ -70,4 +82,3 @@ export function Footer() {
     </footer>
   );
 }
-

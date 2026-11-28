@@ -34,12 +34,11 @@ export function YouTubeSection({ videos }: YouTubeSectionProps) {
               <Youtube className="h-3.5 w-3.5 fill-current text-primary" />
               Canale YouTube
             </div>
-            <h2 className="display-title mt-3 text-4xl sm:text-5xl">
-              Le Nostre Classi in Azione
-            </h2>
+            <h2 className="display-title mt-3 text-4xl sm:text-5xl">Le Nostre Classi in Azione</h2>
             <p className="mt-3 max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
               Dalle masterclass con ballerini televisivi alle classi settimanali di Heels, Hip Hop,
-              Vogueing e Caraibico: guarda le coreografie e i progressi degli allievi della MS Dance Factory.
+              Vogueing e Caraibico: guarda le coreografie e i progressi degli allievi della MS Dance
+              Factory.
             </p>
           </div>
 
@@ -113,9 +112,7 @@ export function YouTubeSection({ videos }: YouTubeSectionProps) {
                       Guarda su YouTube
                       <ExternalLink className="h-3 w-3" />
                     </span>
-                    <span className="text-[11px] text-muted-foreground/70">
-                      MS Dance Factory
-                    </span>
+                    <span className="text-[11px] text-muted-foreground/70">MS Dance Factory</span>
                   </div>
                 </div>
               </a>
@@ -134,7 +131,8 @@ export function YouTubeSection({ videos }: YouTubeSectionProps) {
                 Vuoi restare sempre aggiornato su coreografie e novità?
               </p>
               <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
-                Iscriviti al canale ufficiale di Marco Stra per seguire backstage, saggi ed esibizioni.
+                Iscriviti al canale ufficiale di Marco Stra per seguire backstage, saggi ed
+                esibizioni.
               </p>
             </div>
           </div>

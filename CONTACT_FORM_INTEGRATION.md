@@ -5,7 +5,9 @@ This document provides a step-by-step implementation guide to make the contact f
 ---
 
 ## 1. Install Dependencies
+
 You need to install the official Resend client library. Run the following command in the workspace directory:
+
 ```bash
 npm install resend
 # or using Bun:
@@ -15,6 +17,7 @@ bun add resend
 ---
 
 ## 2. Create the Email Action
+
 Create a new file `src/lib/actions.ts` (or place it alongside your server code) to define the secure server function. This code will execute strictly on the server-side, protecting your Resend API key.
 
 ```typescript
@@ -82,6 +85,7 @@ ${data.messaggio}
 ---
 
 ## 3. Hook up the Client UI Form
+
 In [`src/routes/index.tsx`](file:///c:/Users/rodri/Progetti/msdf/src/routes/index.tsx), import the server function and hook it up to the `<form>` submit handler.
 
 ```tsx
@@ -125,19 +129,21 @@ import { submitContactForm } from "@/lib/actions";
 ```
 
 Update your button inside the form to display a loading state:
+
 ```tsx
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="neon-glow rounded-full bg-primary px-6 py-4 text-sm font-bold tracking-widest text-primary-foreground uppercase transition-transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-              >
-                {isSubmitting ? "Invio in corso..." : "Invia richiesta"}
-              </button>
+<button
+  type="submit"
+  disabled={isSubmitting}
+  className="neon-glow rounded-full bg-primary px-6 py-4 text-sm font-bold tracking-widest text-primary-foreground uppercase transition-transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+>
+  {isSubmitting ? "Invio in corso..." : "Invia richiesta"}
+</button>
 ```
 
 ---
 
 ## 4. Set Environment Variables
+
 Create or edit your `.env` file at the root of your project:
 
 ```env

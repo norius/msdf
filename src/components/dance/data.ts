@@ -47,42 +47,210 @@ export type Day = (typeof days)[number];
 
 export const schedule: Record<Day, Lesson[]> = {
   Lunedì: [
-    { time: "16:15 - 17:00", course: "Baby Ballet (3-5)", room: "Sala 1", teacher: "Cri", level: "Principianti" },
-    { time: "17:00 - 18:00", course: "Commercial Baby (8-11)", room: "Sala 1", teacher: "Marco Stra", level: "USA Crew" },
-    { time: "18:00 - 19:00", course: "Streetdance (10+)", room: "Sala 1", teacher: "Marco Stra", level: "Top Crew" },
-    { time: "19:00 - 20:00", course: "Open Class", room: "Sala 1", teacher: "Guest Teacher", level: "Open" },
-    { time: "20:00 - 21:00", course: "Vogueing (14+)", room: "Sala 1", teacher: "Spedix", level: "Open" },
-    { time: "20:00 - 21:00", course: "Reggaeton (14+)", room: "Sala 2", teacher: "Ronald", level: "Principianti" },
-    { time: "21:00 - 22:00", course: "Donne Alla Riscossa (18+)", room: "Sala 1", teacher: "Marco Stra", level: "Open" },
-    { time: "21:00 - 22:00", course: "Hip Hop Choreography (14+)", room: "Sala 2", teacher: "Kumo", level: "Open" },
+    {
+      time: "16:15 - 17:00",
+      course: "Baby Ballet (3-5)",
+      room: "Sala 1",
+      teacher: "Cri",
+      level: "Principianti",
+    },
+    {
+      time: "17:00 - 18:00",
+      course: "Commercial Baby (8-11)",
+      room: "Sala 1",
+      teacher: "Marco Stra",
+      level: "USA Crew",
+    },
+    {
+      time: "18:00 - 19:00",
+      course: "Streetdance (10+)",
+      room: "Sala 1",
+      teacher: "Marco Stra",
+      level: "Top Crew",
+    },
+    {
+      time: "19:00 - 20:00",
+      course: "Open Class",
+      room: "Sala 1",
+      teacher: "Guest Teacher",
+      level: "Open",
+    },
+    {
+      time: "20:00 - 21:00",
+      course: "Vogueing (14+)",
+      room: "Sala 1",
+      teacher: "Spedix",
+      level: "Open",
+    },
+    {
+      time: "20:00 - 21:00",
+      course: "Reggaeton (14+)",
+      room: "Sala 2",
+      teacher: "Ronald",
+      level: "Principianti",
+    },
+    {
+      time: "21:00 - 22:00",
+      course: "Donne Alla Riscossa (18+)",
+      room: "Sala 1",
+      teacher: "Marco Stra",
+      level: "Open",
+    },
+    {
+      time: "21:00 - 22:00",
+      course: "Hip Hop Choreography (14+)",
+      room: "Sala 2",
+      teacher: "Kumo",
+      level: "Open",
+    },
   ],
   Martedì: [
-    { time: "17:30 - 18:30", course: "Afro Young (8+)", room: "Sala 1", teacher: "Sofia Derivi", level: "Open" },
-    { time: "18:30 - 19:30", course: "Commercial Avanzato (14+)", room: "Sala 1", teacher: "Marco Stra", level: "Queen Crew" },
-    { time: "19:30 - 20:30", course: "Commercial (16+)", room: "Sala 1", teacher: "Marco Stra", level: "Royal Crew" },
-    { time: "19:30 - 20:30", course: "Commercial (14+)", room: "Sala 2", teacher: "Edoardo", level: "Principianti" },
-    { time: "20:30 - 21:30", course: "Dancehall (14+)", room: "Sala 1", teacher: "Alice La Scotti", level: "Open" },
-    { time: "20:30 - 21:30", course: "Heels Stiletto (14+)", room: "Sala 2", teacher: "Sofia Ventrella", level: "Open" },
-    { time: "21:30 - 22:30", course: "Commercial Avanzato (17+)", room: "Sala 1", teacher: "Marco Stra", level: "Wild Mama's" },
-    { time: "21:30 - 22:30", course: "Country (16+)", room: "Sala 2", teacher: "Silvia", level: "Open" },
+    {
+      time: "17:30 - 18:30",
+      course: "Afro Young (8+)",
+      room: "Sala 1",
+      teacher: "Sofia Derivi",
+      level: "Open",
+    },
+    {
+      time: "18:30 - 19:30",
+      course: "Commercial Avanzato (14+)",
+      room: "Sala 1",
+      teacher: "Marco Stra",
+      level: "Queen Crew",
+    },
+    {
+      time: "19:30 - 20:30",
+      course: "Commercial (16+)",
+      room: "Sala 1",
+      teacher: "Marco Stra",
+      level: "Royal Crew",
+    },
+    {
+      time: "19:30 - 20:30",
+      course: "Commercial (14+)",
+      room: "Sala 2",
+      teacher: "Edoardo",
+      level: "Principianti",
+    },
+    {
+      time: "20:30 - 21:30",
+      course: "Dancehall (14+)",
+      room: "Sala 1",
+      teacher: "Alice La Scotti",
+      level: "Open",
+    },
+    {
+      time: "20:30 - 21:30",
+      course: "Heels Stiletto (14+)",
+      room: "Sala 2",
+      teacher: "Sofia Ventrella",
+      level: "Open",
+    },
+    {
+      time: "21:30 - 22:30",
+      course: "Commercial Avanzato (17+)",
+      room: "Sala 1",
+      teacher: "Marco Stra",
+      level: "Wild Mama's",
+    },
+    {
+      time: "21:30 - 22:30",
+      course: "Country (16+)",
+      room: "Sala 2",
+      teacher: "Silvia",
+      level: "Open",
+    },
   ],
   Mercoledì: [
-    { time: "17:30 - 18:30", course: "Commercial (12-15)", room: "Sala 1", teacher: "Marco Stra", level: "Urban Lions" },
+    {
+      time: "17:30 - 18:30",
+      course: "Commercial (12-15)",
+      room: "Sala 1",
+      teacher: "Marco Stra",
+      level: "Urban Lions",
+    },
     { time: "18:30 - 19:30", course: "Afro (14+)", room: "Sala 1", teacher: "Nady", level: "Open" },
-    { time: "19:30 - 20:30", course: "Commercial (16+)", room: "Sala 1", teacher: "Marco Stra", level: "Superior" },
-    { time: "19:30 - 20:30", course: "Pilates", room: "Sala 2", teacher: "Francesca", level: "Open" },
-    { time: "20:30 - 21:30", course: "Commercial (18+)", room: "Sala 1", teacher: "Marco Stra", level: "BG Power" },
+    {
+      time: "19:30 - 20:30",
+      course: "Commercial (16+)",
+      room: "Sala 1",
+      teacher: "Marco Stra",
+      level: "Superior",
+    },
+    {
+      time: "19:30 - 20:30",
+      course: "Pilates",
+      room: "Sala 2",
+      teacher: "Francesca",
+      level: "Open",
+    },
+    {
+      time: "20:30 - 21:30",
+      course: "Commercial (18+)",
+      room: "Sala 1",
+      teacher: "Marco Stra",
+      level: "BG Power",
+    },
   ],
   Giovedì: [
-    { time: "17:30 - 18:30", course: "Ballet (6-12)", room: "Sala 1", teacher: "Gloria", level: "Principianti" },
-    { time: "18:30 - 19:30", course: "Commercial (14+)", room: "Sala 1", teacher: "Marco Stra", level: "Queen Crew" },
-    { time: "18:30 - 19:30", course: "Latin Baby (6-12)", room: "Sala 2", teacher: "Eliana", level: "Principianti" },
+    {
+      time: "17:30 - 18:30",
+      course: "Ballet (6-12)",
+      room: "Sala 1",
+      teacher: "Gloria",
+      level: "Principianti",
+    },
+    {
+      time: "18:30 - 19:30",
+      course: "Commercial (14+)",
+      room: "Sala 1",
+      teacher: "Marco Stra",
+      level: "Queen Crew",
+    },
+    {
+      time: "18:30 - 19:30",
+      course: "Latin Baby (6-12)",
+      room: "Sala 2",
+      teacher: "Eliana",
+      level: "Principianti",
+    },
     { time: "19:30 - 20:30", course: "Heels (14+)", room: "Sala 1", teacher: "Emy", level: "Open" },
-    { time: "19:30 - 20:30", course: "Modern (14+)", room: "Sala 2", teacher: "Carolina", level: "Open" },
-    { time: "20:30 - 21:30", course: "Latin Dance (18+)", room: "Sala 1", teacher: "Marco Stra", level: "Choreography" },
-    { time: "20:30 - 21:30", course: "Salsa & Bachata (18+)", room: "Sala 2", teacher: "Emy Crew", level: "Open" },
-    { time: "21:30 - 22:30", course: "Commercial Avanzato (17+)", room: "Sala 1", teacher: "Marco Stra", level: "Wild Mama's" },
-    { time: "21:30 - 22:30", course: "Ladystyle (14+)", room: "Sala 2", teacher: "Emy", level: "Open" },
+    {
+      time: "19:30 - 20:30",
+      course: "Modern (14+)",
+      room: "Sala 2",
+      teacher: "Carolina",
+      level: "Open",
+    },
+    {
+      time: "20:30 - 21:30",
+      course: "Latin Dance (18+)",
+      room: "Sala 1",
+      teacher: "Marco Stra",
+      level: "Choreography",
+    },
+    {
+      time: "20:30 - 21:30",
+      course: "Salsa & Bachata (18+)",
+      room: "Sala 2",
+      teacher: "Emy Crew",
+      level: "Open",
+    },
+    {
+      time: "21:30 - 22:30",
+      course: "Commercial Avanzato (17+)",
+      room: "Sala 1",
+      teacher: "Marco Stra",
+      level: "Wild Mama's",
+    },
+    {
+      time: "21:30 - 22:30",
+      course: "Ladystyle (14+)",
+      room: "Sala 2",
+      teacher: "Emy",
+      level: "Open",
+    },
   ],
 };
 
@@ -96,7 +264,8 @@ export const disciplines = [
   {
     name: "Hip Hop",
     image: hiphop,
-    description: "Groove, musicalità e tecnica della cultura urban, tra fondamentali e contaminazioni.",
+    description:
+      "Groove, musicalità e tecnica della cultura urban, tra fondamentali e contaminazioni.",
     levels: ["Kids", "Open", "Avanzato"],
   },
   {
@@ -108,19 +277,22 @@ export const disciplines = [
   {
     name: "Vogueing",
     image: vogueing,
-    description: "Stile iconico della ballroom culture, fatto di pose, linee, attitude ed espressività.",
+    description:
+      "Stile iconico della ballroom culture, fatto di pose, linee, attitude ed espressività.",
     levels: ["Ballroom", "Open"],
   },
   {
     name: "Afro",
     image: afro,
-    description: "Energia, ritmo e groove attraverso movimenti e contaminazioni delle danze africane.",
+    description:
+      "Energia, ritmo e groove attraverso movimenti e contaminazioni delle danze africane.",
     levels: ["Open", "Groove"],
   },
   {
     name: "Heels",
     image: heels,
-    description: "Tecnica sui tacchi che sviluppa linee, controllo, eleganza, sensualità e sicurezza.",
+    description:
+      "Tecnica sui tacchi che sviluppa linee, controllo, eleganza, sensualità e sicurezza.",
     levels: ["Open", "Tacchi"],
   },
   {
@@ -144,7 +316,8 @@ export const disciplines = [
   {
     name: "Country",
     image: country,
-    description: "Coreografie coinvolgenti ispirate alla line dance e alla tradizione country americana.",
+    description:
+      "Coreografie coinvolgenti ispirate alla line dance e alla tradizione country americana.",
     levels: ["Line Dance", "Open"],
   },
   {
@@ -162,25 +335,29 @@ export const disciplines = [
   {
     name: "Ballet",
     image: ballet,
-    description: "Tecnica classica per sviluppare postura, eleganza, controllo, coordinazione e disciplina.",
+    description:
+      "Tecnica classica per sviluppare postura, eleganza, controllo, coordinazione e disciplina.",
     levels: ["Classico", "Tutti i livelli"],
   },
   {
     name: "Dancehall",
     image: dancehall,
-    description: "Stile giamaicano energico e potente, caratterizzato da groove, attitude e passi specifici.",
+    description:
+      "Stile giamaicano energico e potente, caratterizzato da groove, attitude e passi specifici.",
     levels: ["Open", "Attitude"],
   },
   {
     name: "Latin Dance",
     image: caraibico,
-    description: "Ritmi e contaminazioni latine trasformati in coreografie dinamiche e coinvolgenti.",
+    description:
+      "Ritmi e contaminazioni latine trasformati in coreografie dinamiche e coinvolgenti.",
     levels: ["Open", "Latino"],
   },
   {
     name: "Donne alla Riscossa",
     image: ladystyle,
-    description: "Un corso dedicato alle donne per ballare, divertirsi e riscoprire sicurezza, energia e femminilità.",
+    description:
+      "Un corso dedicato alle donne per ballare, divertirsi e riscoprire sicurezza, energia e femminilità.",
     levels: ["Donne", "Open"],
   },
 ];
@@ -340,7 +517,6 @@ export const staff: StaffMember[] = [
 
 export const academyTeachers = staff.filter((t) => t.tags.includes("Accademia"));
 
-
 export const accademiaYears = ["Primo Anno", "Secondo Anno"] as const;
 export type AccademiaYear = (typeof accademiaYears)[number];
 
@@ -355,23 +531,26 @@ export type AccademiaLesson = {
   optional?: boolean;
 };
 
-export const accademiaSchedule: Record<AccademiaYear, Partial<Record<AccademiaDay, AccademiaLesson[]>>> = {
+export const accademiaSchedule: Record<
+  AccademiaYear,
+  Partial<Record<AccademiaDay, AccademiaLesson[]>>
+> = {
   "Primo Anno": {
-    "Martedì": [
+    Martedì: [
       { time: "15:30 - 16:30", subject: "HOUSE", teacher: "Claudia" },
       { time: "16:30 - 17:30", subject: "DANCEHALL", teacher: "Alice La Scotti" },
       { time: "17:30 - 18:30", subject: "pausa", teacher: "" },
       { time: "18:30 - 19:30", subject: "GUEST CLASS", teacher: "" },
       { time: "19:30 - 20:30", subject: "COMMERCIAL", teacher: "Marco Stra" },
     ],
-    "Mercoledì": [
+    Mercoledì: [
       { time: "15:30 - 16:30", subject: "BALLET", teacher: "Cristina" },
       { time: "16:30 - 17:30", subject: "AFRO", teacher: "Nady" },
       { time: "17:30 - 18:30", subject: "pausa", teacher: "" },
       { time: "18:30 - 19:30", subject: "HEELS TECHNIQUE 👠", teacher: "Teresa Ferrari" },
       { time: "19:30 - 20:30", subject: "COMMERCIAL", teacher: "Marco Stra" },
     ],
-    "Giovedì": [
+    Giovedì: [
       { time: "15:30 - 16:30", subject: "VOGUEING", teacher: "Spedix" },
       { time: "16:30 - 17:30", subject: "HIP HOP", teacher: "Nicolò" },
       { time: "17:30 - 18:30", subject: "HEELS 👠", teacher: "Sofia Ventrella" },
@@ -382,27 +561,27 @@ export const accademiaSchedule: Record<AccademiaYear, Partial<Record<AccademiaDa
     ],
   },
   "Secondo Anno": {
-    "Lunedì": [
+    Lunedì: [
       { time: "16:30 - 17:30", subject: "HEELS 👠", teacher: "Sofia Ventrella" },
       { time: "17:30 - 18:30", subject: "HOUSE", teacher: "Teddy" },
       { time: "18:30 - 19:30", subject: "VOGUEING", teacher: "Spedix" },
       { time: "20:00 - 21:00", subject: "REGGAETON", teacher: "Ronald", optional: true },
       { time: "21:00 - 22:00", subject: "HIP HOP CONTAMINATO", teacher: "Kumo", optional: true },
     ],
-    "Martedì": [
+    Martedì: [
       { time: "16:15 - 17:15", subject: "HIP HOP FOUNDATION", teacher: "Nicolò" },
       { time: "17:30 - 18:30", subject: "DANCEHALL", teacher: "Alice La Scotti" },
       { time: "18:30 - 19:30", subject: "GUEST CLASS", teacher: "" },
       { time: "19:30 - 20:30", subject: "COMMERCIAL", teacher: "Marco Stra" },
     ],
-    "Mercoledì": [
+    Mercoledì: [
       { time: "16:30 - 17:30", subject: "BALLET", teacher: "Cry" },
       { time: "17:30 - 18:30", subject: "AFRO", teacher: "Nady" },
       { time: "18:30 - 19:30", subject: "pausa", teacher: "" },
       { time: "19:30 - 20:30", subject: "COMMERCIAL", teacher: "Marco Stra" },
       { time: "20:30 - 22:00", subject: "HEELS 👠", teacher: "Teresa Ferrari" },
     ],
-    "Giovedì": [
+    Giovedì: [
       { time: "19:30 - 20:30", subject: "MODERN", teacher: "Carolina", optional: true },
       { time: "20:30 - 21:30", subject: "LATIN 👥", teacher: "Emy", optional: true },
       { time: "21:30 - 22:30", subject: "LADYSTYLE 👠", teacher: "Emy", optional: true },

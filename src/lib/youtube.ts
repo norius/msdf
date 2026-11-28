@@ -21,7 +21,8 @@ export const FALLBACK_YOUTUBE_VIDEOS: YouTubeVideo[] = [
   },
   {
     id: "HYxP7eMio8o",
-    title: "River (King Kavalier Remix) - Bishop Briggs | Heels Class by Emy Codebo’ | MS Dance Factory",
+    title:
+      "River (King Kavalier Remix) - Bishop Briggs | Heels Class by Emy Codebo’ | MS Dance Factory",
     link: "https://www.youtube.com/watch?v=HYxP7eMio8o",
     published: "2026-06-09T05:31:20+00:00",
     thumbnail: "https://i1.ytimg.com/vi/HYxP7eMio8o/hqdefault.jpg",
@@ -49,7 +50,8 @@ export const FALLBACK_YOUTUBE_VIDEOS: YouTubeVideo[] = [
   },
   {
     id: "bulPTzrN5yQ",
-    title: "Smooth - Les Twins Remix, La Gabi | Stiletto Heels Class by Sofia Ventrella | MS Dance Factory",
+    title:
+      "Smooth - Les Twins Remix, La Gabi | Stiletto Heels Class by Sofia Ventrella | MS Dance Factory",
     link: "https://www.youtube.com/watch?v=bulPTzrN5yQ",
     published: "2026-04-23T11:36:09+00:00",
     thumbnail: "https://i3.ytimg.com/vi/bulPTzrN5yQ/hqdefault.jpg",
@@ -74,15 +76,16 @@ export function parseYouTubeXml(xml: string): YouTubeVideo[] {
 
   while ((match = entryRegex.exec(xml)) !== null) {
     const block = match[1];
+    if (!block) continue;
     const id = block.match(/<yt:videoId>(.*?)<\/yt:videoId>/)?.[1] || "";
-    let rawTitle = block.match(/<title>(.*?)<\/title>/)?.[1] || "";
+    const rawTitle = block.match(/<title>([\s\S]*?)<\/title>/)?.[1] || "";
     const published = block.match(/<published>(.*?)<\/published>/)?.[1] || "";
     const customThumb = block.match(/<media:thumbnail url="([^"]+)"/)?.[1];
 
     if (id) {
       videos.push({
         id,
-        title: decodeHtmlEntities(rawTitle),
+        title: decodeHtmlEntities(rawTitle.replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, "$1")),
         published,
         thumbnail: customThumb || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
         link: `https://www.youtube.com/watch?v=${id}`,
@@ -95,22 +98,20 @@ export function parseYouTubeXml(xml: string): YouTubeVideo[] {
 
 export const getYouTubeVideos = createServerFn({ method: "GET" }).handler(
   async (): Promise<YouTubeVideo[]> => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 4000);
     try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 4000);
-
       const res = await fetch(
         `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`,
         {
           signal: controller.signal,
           headers: {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)",
+            "User-Agent":
+              "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)",
             Accept: "application/atom+xml,application/xml,text/xml;q=0.9,*/*;q=0.8",
           },
-        }
+        },
       );
-      clearTimeout(timeoutId);
-
       if (!res.ok) {
         console.warn(`[YouTube RSS] HTTP ${res.status}: using fallback videos`);
         return FALLBACK_YOUTUBE_VIDEOS;
@@ -127,6 +128,8 @@ export const getYouTubeVideos = createServerFn({ method: "GET" }).handler(
     } catch (err) {
       console.warn("[YouTube RSS] Fetch error, using fallback list:", err);
       return FALLBACK_YOUTUBE_VIDEOS;
+    } finally {
+      clearTimeout(timeoutId);
     }
-  }
+  },
 );
