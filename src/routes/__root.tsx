@@ -15,6 +15,8 @@ import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { Toaster } from "../components/ui/sonner";
 import { BackgroundLogo } from "../components/BackgroundLogo";
+import { SITE_INFO } from "../lib/site-info";
+import { CookieConsent } from "../components/CookieConsent";
 
 function NotFoundComponent() {
   return (
@@ -91,8 +93,8 @@ const schemaJsonLd = {
       logo: "https://www.msdancefactory.it/favicon.ico",
       description:
         "Scuola di danza urban e accademia professionale a Rho (Milano) diretta da Marco Stra. Corsi per ogni livello di Hip Hop, Heels, Dancehall, Afro, Vogueing, Danza Moderna e Academy triennale.",
-      telephone: "+39 347 000 0000",
-      email: "msdancefactory2021@gmail.com",
+      telephone: SITE_INFO.phone,
+      email: SITE_INFO.email,
       priceRange: "€€",
       address: {
         "@type": "PostalAddress",
@@ -127,10 +129,7 @@ const schemaJsonLd = {
           "https://www.instagram.com/marcostra_official/",
         ],
       },
-      sameAs: [
-        "https://www.youtube.com/@marcostra7236",
-        "https://www.instagram.com/msdancefactory_/",
-      ],
+      sameAs: ["https://www.youtube.com/@marcostra7236", SITE_INFO.instagram],
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -186,7 +185,7 @@ const schemaJsonLd = {
           name: "Come fare una lezione di prova gratuita?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "MS Dance Factory offre una settimana di prova gratuita per tutti i nuovi iscritti. È possibile prenotarla compilando il modulo contatti sul sito web o via email.",
+            text: "Le lezioni di prova gratuite sono disponibili esclusivamente durante la prima settimana dell'anno accademico. Le lezioni successive sono su prenotazione a pagamento. Contattaci tramite il modulo sul sito o via email.",
           },
         },
       ],
@@ -260,7 +259,12 @@ function RootComponent() {
     const element = document.getElementById(hashId);
     if (!element) return;
     const timer = setTimeout(() => {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      element.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+        block: "start",
+      });
     }, 150);
     return () => clearTimeout(timer);
   }, [location.hash, location.pathname]);
@@ -269,13 +273,17 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="min-h-screen bg-background flex flex-col relative">
         <BackgroundLogo />
+        <a href="#main-content" className="skip-link">
+          Vai al contenuto principale
+        </a>
         <Header />
-        <main className="flex-grow">
+        <main id="main-content" tabIndex={-1} className="flex-grow">
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </main>
         <Toaster />
         <Footer />
+        <CookieConsent />
       </div>
     </QueryClientProvider>
   );

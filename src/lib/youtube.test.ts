@@ -35,6 +35,22 @@ describe("YouTube feed parser", () => {
     expect(parseYouTubeXml(entry("<![CDATA[Dance\nClass]]>"))[0]?.title).toBe("Dance\nClass");
   });
 
+  it("ignores upstream thumbnail URLs and rejects malformed video IDs", () => {
+    const xml = entry().replace(
+      "</entry>",
+      '<media:thumbnail url="https://tracker.example/image" /></entry>',
+    );
+    expect(parseYouTubeXml(xml)[0]?.thumbnail).toBe(
+      "https://i.ytimg.com/vi/zVHjE1y5ekY/hqdefault.jpg",
+    );
+    expect(parseYouTubeXml(entry().replace("zVHjE1y5ekY", "../tracking"))).toEqual([]);
+    expect(
+      FALLBACK_YOUTUBE_VIDEOS.every((video) =>
+        video.thumbnail.startsWith("https://i.ytimg.com/vi/"),
+      ),
+    ).toBe(true);
+  });
+
   it.each(["", "<feed />", "<entry><title>No video ID</title></entry>"])(
     "ignores empty or incomplete feeds: %s",
     (xml) => expect(parseYouTubeXml(xml)).toEqual([]),

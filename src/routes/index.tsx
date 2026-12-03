@@ -20,6 +20,8 @@ import useEmblaCarousel from "embla-carousel-react";
 import heroImg from "@/assets/hero.jpg";
 import { days, schedule, disciplines, type Day } from "@/components/dance/data";
 import { submitContactForm } from "@/lib/actions";
+import { SITE_INFO } from "@/lib/site-info";
+import { GoogleMap } from "@/components/dance/GoogleMap";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -54,10 +56,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
 });
-
-function scrollToId(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-}
 
 function Index() {
   const [activeDay, setActiveDay] = useState<Day>("Lunedì");
@@ -116,19 +114,19 @@ function Index() {
           </p>
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <button
-              onClick={() => scrollToId("corsi")}
+            <a
+              href="#corsi"
               className="neon-glow group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-sm font-bold tracking-widest text-primary-foreground uppercase transition-transform hover:scale-105 cursor-pointer"
             >
               Scopri i nostri corsi
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </button>
-            <button
-              onClick={() => scrollToId("orari")}
+            </a>
+            <a
+              href="#orari"
               className="rounded-full border border-border px-7 py-4 text-sm font-bold tracking-widest uppercase transition-colors hover:bg-secondary cursor-pointer"
             >
               Orario corsi
-            </button>
+            </a>
           </div>
 
           <div className="neon-border mt-10 max-w-2xl rounded-lg bg-card/70 p-5 backdrop-blur">
@@ -162,6 +160,7 @@ function Index() {
             {days.map((day) => (
               <button
                 key={day}
+                aria-pressed={activeDay === day}
                 onClick={() => setActiveDay(day)}
                 className={
                   activeDay === day
@@ -308,8 +307,11 @@ function Index() {
         </div>
       </section>
 
-      {/* Mappa Interattiva & Percorso a Piedi */}
-      <div className="mx-auto mt-12 sm:mt-16 max-w-6xl px-5">
+      {/* Indicazioni locali sempre disponibili; mappa incorporata solo previo consenso. */}
+      <section aria-labelledby="directions-title" className="mx-auto mt-12 sm:mt-16 max-w-6xl px-5">
+        <h2 id="directions-title" className="display-title mb-6 text-4xl sm:text-5xl">
+          Come raggiungerci
+        </h2>
         <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-2xl">
           {/* Header del Percorso */}
           <div className="flex flex-col gap-5 border-b border-border bg-card/90 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
@@ -336,7 +338,7 @@ function Index() {
             {/* Pulsante Navigatore */}
             <div className="shrink-0">
               <a
-                href="https://www.google.com/maps/dir/?api=1&origin=45.522008737905146,9.08798205386315&destination=Via+Giuseppe+di+Vittorio+2b+Rho&travelmode=walking"
+                href={SITE_INFO.walkingDirections}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="neon-glow inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-xs font-bold tracking-widest text-primary-foreground uppercase transition-transform hover:scale-105 active:scale-95 shadow-lg"
@@ -393,20 +395,9 @@ function Index() {
             </div>
           </div>
 
-          {/* Iframe Google Maps con percorso evidenziato */}
-          <div className="relative min-h-[420px] w-full bg-secondary/30">
-            <iframe
-              title="Percorso a piedi da MIND Accesso OVEST a MS Dance Factory"
-              src="https://maps.google.com/maps?saddr=45.522008737905146,9.08798205386315&daddr=Via+Giuseppe+di+Vittorio+2b+Rho&dirflg=w&output=embed"
-              width="100%"
-              height="420"
-              className="w-full border-0 grayscale contrast-125 opacity-90 transition-all duration-500 hover:grayscale-0 hover:opacity-100"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+          <GoogleMap />
         </div>
-      </div>
+      </section>
 
       {/* Contatti */}
       <section id="contatti" className="scroll-mt-24 border-t border-border py-20 sm:py-28">
@@ -434,25 +425,25 @@ function Index() {
               <li className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <a
-                  href="tel:+393808676338"
+                  href={SITE_INFO.phoneHref}
                   className="transition-colors hover:text-primary cursor-pointer"
                 >
-                  +39 380 867 6338
+                  {SITE_INFO.phone}
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <a
-                  href="mailto:msdancefactory2021@gmail.com"
+                  href={`mailto:${SITE_INFO.email}`}
                   className="transition-colors hover:text-primary cursor-pointer"
                 >
-                  msdancefactory2021@gmail.com
+                  {SITE_INFO.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
                 <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <a
-                  href="https://instagram.com/msdancefactory?utm_medium=copy_link"
+                  href={SITE_INFO.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-primary cursor-pointer"
@@ -536,7 +527,7 @@ function Index() {
             <h3 className="display-title text-2xl">Richiedi informazioni</h3>
             <div className="mt-6 grid gap-4">
               <label htmlFor="contact-nome" className="text-sm font-medium">
-                Nome e cognome
+                Nome e cognome (obbligatorio)
               </label>
               <input
                 required
@@ -549,7 +540,7 @@ function Index() {
                 className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
               />
               <label htmlFor="contact-email" className="text-sm font-medium">
-                Email
+                Email (obbligatorio)
               </label>
               <input
                 required
@@ -601,7 +592,7 @@ function Index() {
                 <option value="prova">Prima settimana di prova</option>
               </select>
               <label htmlFor="contact-messaggio" className="text-sm font-medium">
-                Il tuo messaggio
+                Il tuo messaggio (obbligatorio)
               </label>
               <textarea
                 required
@@ -652,7 +643,7 @@ function Index() {
                 )}
               </button>
               {sent && (
-                <p className="text-center text-xs text-muted-foreground">
+                <p role="status" className="text-center text-xs text-muted-foreground">
                   Grazie! Abbiamo ricevuto la tua richiesta.
                 </p>
               )}

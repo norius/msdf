@@ -500,6 +500,7 @@ function Accademia() {
               {accademiaYears.map((year) => (
                 <button
                   key={year}
+                  aria-pressed={activeYear === year}
                   onClick={() => handleYearChange(year)}
                   className={
                     activeYear === year
@@ -522,6 +523,7 @@ function Accademia() {
               {availableDays.map((day) => (
                 <button
                   key={day}
+                  aria-pressed={activeDay === day}
                   onClick={() => setActiveDay(day)}
                   className={
                     activeDay === day
@@ -604,7 +606,7 @@ function Accademia() {
                   1
                 </span>
                 <div>
-                  <h4 className="display-title text-lg">Invia la tua candidatura</h4>
+                  <h3 className="display-title text-lg">Invia la tua candidatura</h3>
                   <p className="text-xs text-muted-foreground mt-1">
                     Compila il form con i tuoi dati e il tuo percorso di studi nella danza.
                   </p>
@@ -616,7 +618,7 @@ function Accademia() {
                   2
                 </span>
                 <div>
-                  <h4 className="display-title text-lg">Partecipa al casting</h4>
+                  <h3 className="display-title text-lg">Partecipa al casting</h3>
                   <p className="text-xs text-muted-foreground mt-1">
                     Audizione pratica e colloquio conoscitivo individuale con la direzione artistica
                     di Marco Stra.
@@ -629,7 +631,7 @@ function Accademia() {
                   3
                 </span>
                 <div>
-                  <h4 className="display-title text-lg">Entra in Academy</h4>
+                  <h3 className="display-title text-lg">Entra in Academy</h3>
                   <p className="text-xs text-muted-foreground mt-1">
                     Firma del contratto, formalizzazione del piano di pagamento e inizio del
                     percorso a settembre.

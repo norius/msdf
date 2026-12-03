@@ -19,7 +19,7 @@ export function BackgroundLogo({ className = "", imageClassName = "" }: Backgrou
     >
       <img
         src={logoImg}
-        alt="MS Dance Factory Logo Background"
+        alt=""
         width={1000}
         height={1228}
         loading="eager"

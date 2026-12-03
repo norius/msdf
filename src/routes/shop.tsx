@@ -216,9 +216,9 @@ function ShopPage() {
               <Info className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-sm sm:text-base font-bold text-foreground">
+              <p role="note" className="text-sm sm:text-base font-bold text-foreground">
                 Vetrina Ufficiale MSDF — Informazioni in Sede
-              </h3>
+              </p>
               <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
                 Questa pagina funge da vetrina espositiva della nostra collezione. Per conoscere
                 disponibilità, dettagli, verificare le taglie e richiedere informazioni, passa a
@@ -258,6 +258,7 @@ function ShopPage() {
               ].map((cat) => (
                 <button
                   key={cat.id}
+                  aria-pressed={selectedCategory === cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
                   className={
                     selectedCategory === cat.id
@@ -288,7 +289,7 @@ function ShopPage() {
                 <span className="text-xs font-bold tracking-widest text-primary uppercase">
                   01. Prova in sede
                 </span>
-                <h4 className="display-title text-xl mt-2">Campionario disponibile</h4>
+                <h3 className="display-title text-xl mt-2">Campionario disponibile</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
                   I capi della collezione sono esposti nella hall della scuola: puoi vederli da
                   vicino, toccare con mano la qualità del tessuto e verificare la vestibilità.
@@ -299,7 +300,7 @@ function ShopPage() {
                 <span className="text-xs font-bold tracking-widest text-primary uppercase">
                   02. Informazioni al Desk
                 </span>
-                <h4 className="display-title text-xl mt-2">Chiedi in segreteria</h4>
+                <h3 className="display-title text-xl mt-2">Chiedi in segreteria</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
                   Per conoscere tutti i dettagli, chiedere informazioni sulle taglie disponibili o
                   richiedere il tuo capo, vieni a trovarci alla segreteria della scuola a Rho.
@@ -310,7 +311,7 @@ function ShopPage() {
                 <span className="text-xs font-bold tracking-widest text-primary uppercase">
                   03. Supporta le Crew
                 </span>
-                <h4 className="display-title text-xl mt-2">Progetto Dance Factory</h4>
+                <h3 className="display-title text-xl mt-2">Progetto Dance Factory</h3>
                 <p className="mt-2 text-sm text-muted-foreground">
                   Indossare il merchandising ufficiale contribuisce a sostenere la scuola e a
                   finanziare le trasferte e le competizioni delle nostre crew agonistiche.

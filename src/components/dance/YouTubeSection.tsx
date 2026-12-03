@@ -1,6 +1,10 @@
 import { Play, ExternalLink, Youtube, Sparkles } from "lucide-react";
+import { useState } from "react";
 import type { YouTubeVideo } from "@/lib/youtube";
 import { YOUTUBE_CHANNEL_URL } from "@/lib/youtube";
+import { youtubeThumbnailUrl } from "@/lib/youtube-thumbnail";
+import { useCookieConsent } from "@/hooks/use-cookie-consent";
+import { openConsentSettings } from "@/lib/cookie-consent";
 
 interface YouTubeSectionProps {
   videos: YouTubeVideo[];
@@ -20,7 +24,32 @@ function formatPublishDate(dateStr: string): string {
   }
 }
 
+function VideoThumbnail({ id }: { id: string }) {
+  const [failed, setFailed] = useState(false);
+  const src = youtubeThumbnailUrl(id);
+  if (failed || !src) {
+    return (
+      <p className="flex h-full items-start justify-center pt-10 text-xs text-muted-foreground">
+        Anteprima non disponibile
+      </p>
+    );
+  }
+  return (
+    <img
+      src={src}
+      alt=""
+      width={480}
+      height={360}
+      loading="lazy"
+      referrerPolicy="no-referrer"
+      onError={() => setFailed(true)}
+      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+    />
+  );
+}
+
 export function YouTubeSection({ videos }: YouTubeSectionProps) {
+  const consent = useCookieConsent();
   // Mostra i primi 6 video per una griglia bilanciata
   const displayedVideos = videos.slice(0, 6);
 
@@ -40,6 +69,19 @@ export function YouTubeSection({ videos }: YouTubeSectionProps) {
               Vogueing e Caraibico: guarda le coreografie e i progressi degli allievi della MS Dance
               Factory.
             </p>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Le anteprime di Google/YouTube si caricano solo con il tuo consenso. I video si aprono
+              su YouTube in una nuova scheda solo quando scegli di guardarli.
+            </p>
+            {!consent?.youtube && (
+              <button
+                type="button"
+                onClick={openConsentSettings}
+                className="mt-3 min-h-11 rounded-full border border-border px-4 py-2 text-xs font-semibold hover:bg-secondary cursor-pointer"
+              >
+                Preferenze per le anteprime YouTube
+              </button>
+            )}
           </div>
 
           <a
@@ -70,12 +112,13 @@ export function YouTubeSection({ videos }: YouTubeSectionProps) {
               >
                 {/* Thumbnail Container */}
                 <div className="relative aspect-video w-full overflow-hidden bg-black/60">
-                  <img
-                    src={video.thumbnail}
-                    alt={video.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
+                  {consent?.youtube ? (
+                    <VideoThumbnail key={video.id} id={video.id} />
+                  ) : (
+                    <p className="relative z-10 flex h-full items-start justify-center px-4 pt-12 text-center text-xs text-muted-foreground">
+                      Anteprima bloccata senza consenso YouTube
+                    </p>
+                  )}
 
                   {/* Gradient & Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
@@ -112,7 +155,7 @@ export function YouTubeSection({ videos }: YouTubeSectionProps) {
                       Guarda su YouTube
                       <ExternalLink className="h-3 w-3" />
                     </span>
-                    <span className="text-[11px] text-muted-foreground/70">MS Dance Factory</span>
+                    <span className="text-[11px] text-muted-foreground">MS Dance Factory</span>
                   </div>
                 </div>
               </a>

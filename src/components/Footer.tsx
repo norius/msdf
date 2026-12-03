@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { MapPin, Mail, ShieldCheck } from "lucide-react";
+import { SITE_INFO } from "@/lib/site-info";
+import { openConsentSettings } from "@/lib/cookie-consent";
 
 export function Footer() {
   return (
@@ -38,44 +40,53 @@ export function Footer() {
             <ShieldCheck className="h-3.5 w-3.5 text-primary" />
             Privacy & Cookie Policy
           </Link>
+          <button
+            id="cookie-preferences"
+            type="button"
+            onClick={openConsentSettings}
+            className="min-h-11 rounded-full border border-border px-4 py-2 font-semibold text-foreground transition-colors hover:bg-secondary cursor-pointer"
+          >
+            Preferenze cookie
+          </button>
         </nav>
 
-        {/* Dati Fiscali e Sede Legale (Obbligo di legge italiana D.P.R. 633/1972) */}
-        <div className="max-w-2xl space-y-1.5 border-t border-border/60 pt-6 text-[11px] leading-relaxed text-muted-foreground/80">
+        {/* La qualifica di sede legale va confermata dal titolare. */}
+        <div className="max-w-2xl space-y-1.5 border-t border-border/60 pt-6 text-xs leading-relaxed text-foreground/80">
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span className="font-semibold text-foreground/90">MS Dance Factory</span>
+            <span className="font-semibold text-foreground/90">{SITE_INFO.name}</span>
             <span>•</span>
             <span>
               Partita IVA:{" "}
-              <strong className="font-mono text-foreground/90 tracking-wider">11939370968</strong>
+              <strong className="font-mono text-foreground/90 tracking-wider">
+                {SITE_INFO.taxId}
+              </strong>
             </span>
             <span>•</span>
             <span>
               Codice Fiscale:{" "}
-              <strong className="font-mono text-foreground/90 tracking-wider">11939370968</strong>
+              <strong className="font-mono text-foreground/90 tracking-wider">
+                {SITE_INFO.taxId}
+              </strong>
             </span>
           </p>
 
           <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <span className="inline-flex items-center gap-1">
               <MapPin className="h-3 w-3 text-primary shrink-0" />
-              Sede: Via Giuseppe Di Vittorio 2/B, 20017 Rho (Milano)
+              Sede: {SITE_INFO.address}
             </span>
             <span>•</span>
             <span className="inline-flex items-center gap-1">
               <Mail className="h-3 w-3 text-primary shrink-0" />
-              <a
-                href="mailto:msdancefactory2021@gmail.com"
-                className="hover:underline text-foreground/80"
-              >
-                msdancefactory2021@gmail.com
+              <a href={`mailto:${SITE_INFO.email}`} className="hover:underline text-foreground/80">
+                {SITE_INFO.email}
               </a>
             </span>
           </p>
         </div>
 
         {/* Copyright */}
-        <p className="text-[11px] text-muted-foreground/60">
+        <p className="text-xs text-muted-foreground">
           © {new Date().getFullYear()} MS Dance Factory — Tutti i diritti riservati.
         </p>
       </div>

@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ShieldCheck, ArrowLeft, Mail, MapPin, Lock, FileText, CheckCircle2 } from "lucide-react";
+import { SITE_INFO } from "@/lib/site-info";
+import { openConsentSettings } from "@/lib/cookie-consent";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -25,7 +27,7 @@ export const Route = createFileRoute("/privacy")({
 });
 
 function PrivacyPage() {
-  const lastUpdated = "Settembre 2026";
+  const lastUpdated = "3 dicembre 2026";
 
   return (
     <div className="py-28 sm:py-32">
@@ -56,7 +58,7 @@ function PrivacyPage() {
             <strong>Regolamento UE 2016/679 (GDPR)</strong> e al <strong>D.Lgs. 196/2003</strong>{" "}
             (Codice Privacy italiano novellato dal D.Lgs. 101/2018).
           </p>
-          <p className="mt-2 text-xs text-muted-foreground/70">
+          <p className="mt-2 text-xs text-muted-foreground">
             Ultimo aggiornamento: <strong>{lastUpdated}</strong>
           </p>
         </div>
@@ -78,24 +80,24 @@ function PrivacyPage() {
               <div className="grid gap-2 sm:grid-cols-2 pt-2 text-xs text-muted-foreground">
                 <div className="flex items-center gap-2 text-foreground">
                   <span className="font-semibold text-primary">Ente / Ditta:</span>
-                  <span>MS Dance Factory</span>
+                  <span>{SITE_INFO.name}</span>
                 </div>
                 <div className="flex items-center gap-2 text-foreground">
                   <span className="font-semibold text-primary">Partita IVA / C.F.:</span>
-                  <span className="font-mono">11939370968</span>
+                  <span className="font-mono">{SITE_INFO.taxId}</span>
                 </div>
                 <div className="flex items-center gap-2 text-foreground sm:col-span-2">
                   <MapPin className="h-3.5 w-3.5 text-primary shrink-0" />
-                  <span>Sede: Via Giuseppe Di Vittorio 2/B, 20017 Rho (Milano)</span>
+                  <span>Sede: {SITE_INFO.address}</span>
                 </div>
                 <div className="flex items-center gap-2 text-foreground sm:col-span-2">
                   <Mail className="h-3.5 w-3.5 text-primary shrink-0" />
                   <span>Email di contatto privacy: </span>
                   <a
-                    href="mailto:msdancefactory2021@gmail.com"
+                    href={`mailto:${SITE_INFO.email}`}
                     className="text-primary hover:underline font-mono"
                   >
-                    msdancefactory2021@gmail.com
+                    {SITE_INFO.email}
                   </a>
                 </div>
               </div>
@@ -226,14 +228,14 @@ function PrivacyPage() {
                 sessione audizioni dell'anno accademico in corso (massimo 12 mesi).
               </li>
               <li>
-                I dati non vengono ceduti a società esterne né utilizzati per finalità di
-                profilazione commerciale invasiva.
+                I dati dei moduli non sono venduti né usati dalla scuola per profilazione
+                pubblicitaria. Il loro invio coinvolge i fornitori descritti nella sezione 8.
               </li>
             </ul>
           </section>
 
           {/* 6. Cookie Policy e Tracciamento */}
-          <section className="space-y-4">
+          <section id="cookie-policy" className="scroll-mt-24 space-y-4">
             <h2 className="display-title text-2xl sm:text-3xl text-foreground flex items-center gap-3">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/20 text-xs font-bold text-primary">
                 6
@@ -243,41 +245,117 @@ function PrivacyPage() {
             <div className="rounded-xl border border-primary/30 bg-primary/5 p-5 space-y-3">
               <div className="flex items-center gap-2 text-foreground font-semibold">
                 <CheckCircle2 className="h-5 w-5 text-primary shrink-0" />
-                <span>Nessun Cookie di Profilazione o Tracciamento Pubblicitario</span>
+                <span>Strumenti tecnici e servizi esterni facoltativi</span>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Questo sito web è progettato per rispettare al massimo la tua riservatezza:
+                Il sito utilizza strumenti tecnici per funzionare. La mappa Google Maps e le
+                anteprime YouTube sono servizi facoltativi: non vengono caricati prima del tuo
+                consenso, che puoi prestare separatamente per ciascun servizio. Non installiamo
+                strumenti di analytics o circuiti pubblicitari della scuola.
               </p>
               <ul className="list-disc list-inside text-xs text-muted-foreground space-y-1">
                 <li>
-                  <strong>Zero cookie di profilazione:</strong> non utilizziamo cookie pubblicitari
-                  né cediamo dati a circuiti di advertising.
+                  <strong>Preferenze di consenso:</strong> la chiave tecnica di localStorage
+                  “msdf-cookie-consent”, sul dominio del sito, memorizza le tue scelte per Google
+                  Maps e YouTube, la versione dell'informativa, la data della scelta e la scadenza
+                  dopo sei mesi. Vale sia per l'accettazione sia per il rifiuto. Non è inviata a
+                  Google né usata per pubblicità. Se lo storage non è disponibile, la scelta vale
+                  solo nella pagina aperta; non possiamo ricordarla alla visita successiva.
                 </li>
                 <li>
-                  <strong>Cookie tecnici essenziali:</strong> il sito fa uso unicamente di variabili
-                  di sessione e cookie tecnici strettamente necessari al funzionamento
-                  dell'applicazione.
+                  <strong>Memoria di sessione tecnica:</strong> il router usa sessionStorage (chiave
+                  “tsr-scroll-restoration-v1_3”) per ripristinare la posizione di scorrimento
+                  durante la navigazione. Non viene usata per pubblicità o profilazione.
                 </li>
                 <li>
                   <strong>Font tipografici auto-ospitati:</strong> i caratteri (Google Fonts) sono
-                  caricati direttamente dai nostri server locali, garantendo che nessun indirizzo IP
-                  venga trasmesso a server esteri di terze parti.
+                  caricati dal nostro sito, senza richieste del tuo browser ai server di Google
+                  Fonts.
                 </li>
                 <li>
-                  <strong>Integrazione YouTube:</strong> i video presenti nella sezione "Chi Siamo"
-                  non rilasciano cookie di terze parti finché l'utente non decide di navigare sulla
-                  piattaforma esterna YouTube.
+                  <strong>Google Maps (facoltativo):</strong> dopo il consenso il tuo browser carica
+                  la mappa interattiva da maps.google.com e dalle risorse Google collegate. Il
+                  servizio riceve l'indirizzo IP e dati del browser/dispositivo e può leggere o
+                  scrivere cookie e altri identificatori per erogare e proteggere il servizio,
+                  personalizzarlo e per finalità pubblicitarie secondo le impostazioni Google.
+                </li>
+                <li>
+                  <strong>YouTube (facoltativo):</strong> dopo il relativo consenso le miniature
+                  sono scaricate direttamente da i.ytimg.com (Google/YouTube), comunicando IP e dati
+                  tecnici al fornitore e consentendo l'eventuale uso di cookie o identificatori
+                  secondo le sue politiche. Non incorporiamo un lettore video. L'elenco pubblico dei
+                  video viene recuperato dal nostro server, senza inoltrare IP o cookie del
+                  visitatore.
+                </li>
+                <li>
+                  <strong>Fornitori e trasferimenti:</strong> Google Ireland Limited e Google LLC
+                  possono trattare i dati dei servizi autorizzati anche fuori dallo Spazio Economico
+                  Europeo, inclusi gli Stati Uniti. Informazioni su cookie, finalità, durata,
+                  soggetti coinvolti e garanzie di trasferimento sono disponibili nelle{" "}
+                  <a
+                    href="https://policies.google.com/technologies/cookies?hl=it"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground underline"
+                  >
+                    norme sui cookie di Google
+                  </a>
+                  , nell'{" "}
+                  <a
+                    href="https://policies.google.com/privacy?hl=it"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground underline"
+                  >
+                    informativa Google
+                  </a>{" "}
+                  e nelle{" "}
+                  <a
+                    href="https://policies.google.com/privacy/frameworks?hl=it"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-foreground underline"
+                  >
+                    informazioni sui trasferimenti
+                  </a>
+                  . I cookie del fornitore e la loro durata possono variare in base al servizio,
+                  all'account e alle impostazioni del browser.
+                </li>
+                <li>
+                  <strong>Collegamenti esterni:</strong> puoi aprire Google Maps, YouTube e
+                  Instagram tramite i rispettivi link anche senza autorizzare i contenuti qui. Solo
+                  selezionando quei link navighi sul servizio esterno, soggetto alla propria
+                  informativa privacy e cookie.
                 </li>
               </ul>
-              <p className="text-[11px] text-muted-foreground/80 italic pt-2">
+              <p className="text-xs text-muted-foreground italic pt-2">
                 Ai sensi delle{" "}
                 <em>
                   Linee guida cookie e altri strumenti di tracciamento del Garante Privacy del 10
                   giugno 2021
                 </em>
-                , per l'installazione di soli cookie tecnici non è richiesto il preventivo consenso
-                dell'utente né la visualizzazione di un banner invasivo.
+                , gli strumenti tecnici non richiedono consenso. Per i servizi facoltativi usiamo
+                invece un banner con “Accetta tutti”, “Rifiuta tutti” e “Personalizza”, senza
+                opzioni facoltative preselezionate. La X del banner equivale al rifiuto. Scorrere o
+                continuare a navigare non costituisce consenso. La scelta non viene richiesta di
+                nuovo prima di sei mesi, salvo modifiche sostanziali o impossibilità di leggerla (ad
+                esempio dopo la cancellazione dello storage).
               </p>
+              <p className="text-xs leading-relaxed text-muted-foreground">
+                Puoi modificare o revocare il consenso in ogni momento dalle preferenze qui sotto o
+                nel footer. Le modifiche salvate rimuovono subito mappa e/o miniature non più
+                autorizzate e impediscono nuovi caricamenti dal sito. La revoca non pregiudica la
+                liceità dei trattamenti precedenti e non cancella i cookie già impostati da terze
+                parti, che puoi eliminare dalle impostazioni del browser o gestire tramite Google.
+                Rifiutare non impedisce di consultare il sito o contattare la scuola.
+              </p>
+              <button
+                type="button"
+                onClick={openConsentSettings}
+                className="min-h-11 rounded-full border border-border bg-secondary px-5 py-3 text-sm font-semibold text-foreground hover:bg-accent cursor-pointer"
+              >
+                Modifica o revoca il consenso
+              </button>
             </div>
           </section>
 
@@ -319,15 +397,15 @@ function PrivacyPage() {
               <p className="text-xs text-muted-foreground">
                 Per esercitare qualsiasi diritto, è sufficiente inviare un'email a{" "}
                 <a
-                  href="mailto:msdancefactory2021@gmail.com"
+                  href={`mailto:${SITE_INFO.email}`}
                   className="text-primary hover:underline font-mono"
                 >
-                  msdancefactory2021@gmail.com
+                  {SITE_INFO.email}
                 </a>{" "}
                 con oggetto <em>"Richiesta Esercizio Diritti Privacy - [Nome Cognome]"</em>. Il
                 Titolare risponderà entro 30 giorni come previsto dalla legge.
               </p>
-              <p className="text-[11px] text-muted-foreground/70">
+              <p className="text-xs text-muted-foreground">
                 Hai inoltre sempre il diritto di proporre reclamo all'Autorità Garante per la
                 Protezione dei Dati Personali (
                 <a
@@ -341,6 +419,24 @@ function PrivacyPage() {
                 ).
               </p>
             </div>
+          </section>
+          <section className="space-y-4">
+            <h2 className="display-title text-2xl sm:text-3xl text-foreground">
+              8. Fornitori e invio delle richieste
+            </h2>
+            <p>
+              Per inviare alla segreteria le richieste dei moduli utilizziamo Resend, fornitore del
+              servizio di invio email. I dati inseriti nel modulo sono trasmessi dal nostro server
+              al servizio solo al momento dell'invio. Il servizio non è caricato nel tuo browser e
+              non viene utilizzato per tracciare la navigazione.
+            </p>
+            <p>
+              Le richieste sono recapitate alla casella email della scuola. I fornitori dei servizi
+              di hosting e di posta possono inoltre trattare i dati tecnici necessari all'erogazione
+              e alla sicurezza dei servizi. Per informazioni sui fornitori e sulle garanzie
+              applicabili a eventuali trasferimenti fuori dallo Spazio Economico Europeo, puoi
+              contattare il Titolare all'indirizzo indicato sopra.
+            </p>
           </section>
         </div>
 

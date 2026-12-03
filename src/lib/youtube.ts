@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { YOUTUBE_VIDEO_ID, youtubeThumbnailUrl } from "./youtube-thumbnail";
 
 export interface YouTubeVideo {
   id: string;
@@ -17,7 +18,7 @@ export const FALLBACK_YOUTUBE_VIDEOS: YouTubeVideo[] = [
     title: "Masterclass Alessio Di Ponzio - MS Dance Factory",
     link: "https://www.youtube.com/watch?v=zVHjE1y5ekY",
     published: "2026-09-19T14:29:55+00:00",
-    thumbnail: "https://i3.ytimg.com/vi/zVHjE1y5ekY/hqdefault.jpg",
+    thumbnail: youtubeThumbnailUrl("zVHjE1y5ekY"),
   },
   {
     id: "HYxP7eMio8o",
@@ -25,28 +26,28 @@ export const FALLBACK_YOUTUBE_VIDEOS: YouTubeVideo[] = [
       "River (King Kavalier Remix) - Bishop Briggs | Heels Class by Emy Codebo’ | MS Dance Factory",
     link: "https://www.youtube.com/watch?v=HYxP7eMio8o",
     published: "2026-06-09T05:31:20+00:00",
-    thumbnail: "https://i1.ytimg.com/vi/HYxP7eMio8o/hqdefault.jpg",
+    thumbnail: youtubeThumbnailUrl("HYxP7eMio8o"),
   },
   {
     id: "6tHuokkec6w",
     title: "CAFè CON RON - Bad Bunny | Baby Latin Class by Eliana | MS Dance Factory",
     link: "https://www.youtube.com/watch?v=6tHuokkec6w",
     published: "2026-06-03T11:55:12+00:00",
-    thumbnail: "https://i3.ytimg.com/vi/6tHuokkec6w/hqdefault.jpg",
+    thumbnail: youtubeThumbnailUrl("6tHuokkec6w"),
   },
   {
     id: "jwx_V2f6CCg",
     title: "Mi Refe - Beèle, Ovy On The Drums | Reggaeton Heels by Marco Stra | MS Dance Factory",
     link: "https://www.youtube.com/watch?v=jwx_V2f6CCg",
     published: "2026-05-19T16:11:24+00:00",
-    thumbnail: "https://i3.ytimg.com/vi/jwx_V2f6CCg/hqdefault.jpg",
+    thumbnail: youtubeThumbnailUrl("jwx_V2f6CCg"),
   },
   {
     id: "b7PI__v7nms",
     title: "TSIV - Darabukka | Vogueing Class by Spedix | MS Dance Factory",
     link: "https://www.youtube.com/watch?v=b7PI__v7nms",
     published: "2026-05-05T11:43:21+00:00",
-    thumbnail: "https://i3.ytimg.com/vi/b7PI__v7nms/hqdefault.jpg",
+    thumbnail: youtubeThumbnailUrl("b7PI__v7nms"),
   },
   {
     id: "bulPTzrN5yQ",
@@ -54,7 +55,7 @@ export const FALLBACK_YOUTUBE_VIDEOS: YouTubeVideo[] = [
       "Smooth - Les Twins Remix, La Gabi | Stiletto Heels Class by Sofia Ventrella | MS Dance Factory",
     link: "https://www.youtube.com/watch?v=bulPTzrN5yQ",
     published: "2026-04-23T11:36:09+00:00",
-    thumbnail: "https://i3.ytimg.com/vi/bulPTzrN5yQ/hqdefault.jpg",
+    thumbnail: youtubeThumbnailUrl("bulPTzrN5yQ"),
   },
 ];
 
@@ -80,14 +81,12 @@ export function parseYouTubeXml(xml: string): YouTubeVideo[] {
     const id = block.match(/<yt:videoId>(.*?)<\/yt:videoId>/)?.[1] || "";
     const rawTitle = block.match(/<title>([\s\S]*?)<\/title>/)?.[1] || "";
     const published = block.match(/<published>(.*?)<\/published>/)?.[1] || "";
-    const customThumb = block.match(/<media:thumbnail url="([^"]+)"/)?.[1];
-
-    if (id) {
+    if (YOUTUBE_VIDEO_ID.test(id)) {
       videos.push({
         id,
         title: decodeHtmlEntities(rawTitle.replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, "$1")),
         published,
-        thumbnail: customThumb || `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+        thumbnail: youtubeThumbnailUrl(id),
         link: `https://www.youtube.com/watch?v=${id}`,
       });
     }
