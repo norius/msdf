@@ -125,7 +125,6 @@ function PrivacyPage() {
                   <li>Nome e Cognome</li>
                   <li>Indirizzo Email</li>
                   <li>Numero di Telefono (facoltativo)</li>
-                  <li>Corso di danza d'interesse</li>
                   <li>Testo del messaggio inviato</li>
                 </ul>
               </div>
@@ -142,6 +141,12 @@ function PrivacyPage() {
                 </ul>
               </div>
             </div>
+            <p className="text-xs text-muted-foreground">
+              Il conferimento di nome, email e messaggio nel modulo informazioni è necessario per
+              gestire la richiesta; senza questi dati non è possibile inviarla tramite il modulo. Il
+              numero di telefono è facoltativo e la sua omissione non impedisce la risposta via
+              email. Non inserire dati sanitari o altre categorie particolari di dati nel messaggio.
+            </p>
           </section>
 
           {/* 3. Finalità e Base Giuridica */}

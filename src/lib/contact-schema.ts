@@ -16,7 +16,6 @@ export const contactFormSchema = z.object({
     .email("Inserisci un indirizzo email valido")
     .max(150, "Email troppo lunga"),
   telefono: z.string().trim().max(30, "Numero troppo lungo").optional(),
-  corso: z.string().trim().max(100).optional(),
   messaggio: z
     .string()
     .trim()

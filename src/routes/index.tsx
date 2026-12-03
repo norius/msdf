@@ -486,7 +486,6 @@ function Index() {
                 nome: (formData.get("nome") as string)?.trim() || "",
                 email: (formData.get("email") as string)?.trim() || "",
                 telefono: (formData.get("telefono") as string)?.trim() || undefined,
-                corso: (formData.get("corso") as string)?.trim() || undefined,
                 messaggio: (formData.get("messaggio") as string)?.trim() || "",
                 bot_field: (formData.get("bot_field") as string)?.trim() || undefined,
                 privacy: formData.get("privacy") === "on",
@@ -525,6 +524,11 @@ function Index() {
             />
 
             <h3 className="display-title text-2xl">Richiedi informazioni</h3>
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+              Usiamo i tuoi dati per rispondere alla richiesta, non per marketing. Nome, email e
+              messaggio sono necessari per gestirla; il telefono è facoltativo. Non inserire dati
+              sanitari o altre informazioni sensibili nel messaggio.
+            </p>
             <div className="mt-6 grid gap-4">
               <label htmlFor="contact-nome" className="text-sm font-medium">
                 Nome e cognome (obbligatorio)
@@ -564,33 +568,6 @@ function Index() {
                 placeholder="Telefono (opzionale)"
                 className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
               />
-              <label htmlFor="contact-corso" className="text-sm font-medium">
-                Corso di interesse (opzionale)
-              </label>
-              <select
-                id="contact-corso"
-                name="corso"
-                className="rounded-md border border-input bg-background px-4 py-3 text-sm outline-none focus:border-primary"
-                defaultValue=""
-              >
-                <option value="" disabled>
-                  Corso di interesse
-                </option>
-                {Array.from(
-                  new Set(
-                    Object.values(schedule)
-                      .flat()
-                      .map((l) => l.course.replace(/\s*\(\d+(?:-\d+|\+)?\)$/, "")),
-                  ),
-                )
-                  .sort()
-                  .map((courseName) => (
-                    <option key={courseName} value={courseName}>
-                      {courseName}
-                    </option>
-                  ))}
-                <option value="prova">Prima settimana di prova</option>
-              </select>
               <label htmlFor="contact-messaggio" className="text-sm font-medium">
                 Il tuo messaggio (obbligatorio)
               </label>

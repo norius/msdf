@@ -1,5 +1,30 @@
 # Dance Factory — Contact Form Integration Guide (Resend & TanStack Start)
 
+> **Current implementation — 3 December 2026:** The examples below are historical
+> scaffolding, not production replacements. The authoritative implementation is
+> [src/lib/actions.ts](src/lib/actions.ts), with validation in
+> [src/lib/contact-schema.ts](src/lib/contact-schema.ts). The contact form collects
+> name, email, optional phone and message, plus a privacy-notice acknowledgement.
+> Course selection has been removed. Keep the existing POST handler, validation,
+> HTML escaping, honeypot and generic error responses.
+>
+> On Vercel configure `RESEND_API_KEY`, `CONTACT_EMAIL_FROM` (a sender on a domain
+> verified in Resend) and `CONTACT_EMAIL_TO` (the intended school mailbox).
+> The existing recipient fallback is `msdancefactory2021@gmail.com`; the production
+> handler refuses the Resend onboarding sender. Never expose the API key in client
+> code or a `VITE_` variable. Verify delivery through an authorized test submission.
+>
+> **Privacy review remains operational as well as technical:** confirm the exact
+> data-controller identity; review agreements and international-transfer safeguards
+> for Resend, Vercel and the mailbox provider; document restricted mailbox access,
+> the declared 12-month deletion process (including provider logs/backups where
+> applicable), and handling of data-subject requests. Verify provider configuration
+> and deploy appropriate abuse/rate-limit controls: the honeypot alone is not rate
+> limiting. The required checkbox acknowledges the notice; it is not marketing
+> consent or cookie consent. There is no general requirement to add an age gate to
+> every enquiry form solely because minors may visit; assess the actual processing
+> and legal basis rather than treating GDPR Article 8 as universally applicable.
+
 This document provides a step-by-step implementation guide to make the contact form in `src/routes/index.tsx` work by sending emails directly to `info@dancefactory.it` using **Resend** and **TanStack Start Server Functions**.
 
 ---
@@ -33,7 +58,6 @@ export type ContactFormData = {
   nome: string;
   email: string;
   telefono?: string;
-  corso: string;
   messaggio: string;
 };
 
@@ -53,7 +77,6 @@ Dettagli:
 - Nome e Cognome: ${data.nome}
 - Email: ${data.email}
 - Telefono: ${data.telefono || "Non fornito"}
-- Corso di interesse: ${data.corso}
 
 Messaggio:
 ${data.messaggio}
@@ -64,7 +87,6 @@ ${data.messaggio}
           <p><strong>Nome:</strong> ${data.nome}</p>
           <p><strong>Email:</strong> <a href="mailto:${data.email}">${data.email}</a></p>
           <p><strong>Telefono:</strong> ${data.telefono || "<em>Non fornito</em>"}</p>
-          <p><strong>Corso di interesse:</strong> ${data.corso}</p>
           <h3>Messaggio:</h3>
           <p style="white-space: pre-line; background: #f4f4f5; padding: 15px; border-radius: 8px;">${data.messaggio}</p>
         `,
@@ -108,7 +130,6 @@ import { submitContactForm } from "@/lib/actions";
                 nome: formData.get("nome") as string,
                 email: formData.get("email") as string,
                 telefono: formData.get("telefono") as string,
-                corso: formData.get("corso") as string,
                 messaggio: formData.get("messaggio") as string,
               };
 

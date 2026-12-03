@@ -84,14 +84,18 @@ describe("optional media consent", () => {
     expect(container.querySelectorAll("img")).toHaveLength(6);
     expect(screen.queryByRole("button", { name: /Gestisci consenso/ })).toBeNull();
     expect(screen.queryByRole("button", { name: "Preferenze per Google Maps" })).toBeNull();
-    expect(screen.queryByRole("button", { name: "Preferenze per le anteprime YouTube" })).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: "Preferenze per le anteprime YouTube" }),
+    ).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Preferenze cookie" }));
     const dialog = screen.getByRole("dialog", { name: "Preferenze cookie" });
     fireEvent.click(within(dialog).getByRole("button", { name: "Rifiuta tutti" }));
     expect(container.querySelector("iframe, img")).toBeNull();
     expect(getConsentSnapshot()).toMatchObject({ maps: false, youtube: false });
     expect(screen.getByRole("button", { name: "Preferenze per Google Maps" })).not.toBeNull();
-    expect(screen.getByRole("button", { name: "Preferenze per le anteprime YouTube" })).not.toBeNull();
+    expect(
+      screen.getByRole("button", { name: "Preferenze per le anteprime YouTube" }),
+    ).not.toBeNull();
   });
 
   it("requires saving granular choices and keeps Maps and YouTube independent", () => {

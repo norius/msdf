@@ -64,12 +64,15 @@ describe("contact validation", () => {
         nome: "  Mario Rossi  ",
         email: "  mario@example.com  ",
         telefono: "  +39 380 1234567  ",
-        corso: "  Hip Hop  ",
         messaggio: "  Informazioni sui corsi  ",
         bot_field: "bot",
         privacy: true,
       }),
-    ).toEqual({ ...contact, telefono: "+39 380 1234567", corso: "Hip Hop", bot_field: "bot" });
+    ).toEqual({ ...contact, telefono: "+39 380 1234567", bot_field: "bot" });
+  });
+
+  it("discards the removed course field from legacy submissions", () => {
+    expect(contactFormSchema.parse({ ...contact, corso: "Hip Hop" })).toEqual(contact);
   });
 
   it.each(["nome", "messaggio"])("rejects whitespace-only %s", (field) => {
@@ -79,7 +82,6 @@ describe("contact validation", () => {
   it.each([
     ["nome", 100],
     ["telefono", 30],
-    ["corso", 100],
     ["messaggio", 3000],
   ] as const)("enforces the %s limit of %i after trimming", (field, limit) => {
     expect(

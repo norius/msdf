@@ -75,8 +75,7 @@ export const submitContactForm = createServerFn({ method: "POST" })
         };
       }
 
-      const courseLabel = data.corso || "Richiesta generale";
-      const subject = `[Nuovo Contatto MSDF] ${data.nome} — ${courseLabel}`;
+      const subject = `[Nuovo Contatto MSDF] ${data.nome}`;
 
       const textBody = `
 Nuova richiesta di contatto ricevuta dal sito web MS Dance Factory:
@@ -84,7 +83,6 @@ Nuova richiesta di contatto ricevuta dal sito web MS Dance Factory:
 - Nome e Cognome: ${data.nome}
 - Email: ${data.email}
 - Telefono: ${data.telefono || "Non specificato"}
-- Corso di interesse: ${courseLabel}
 
 Messaggio:
 ${data.messaggio}
@@ -94,7 +92,6 @@ ${data.messaggio}
       const safeNome = escapeHtml(data.nome);
       const safeEmail = escapeHtml(data.email);
       const safeTelefono = data.telefono ? escapeHtml(data.telefono) : "";
-      const safeCourse = escapeHtml(courseLabel);
       const safeMessaggio = escapeHtml(data.messaggio);
 
       const htmlBody = `
@@ -124,10 +121,6 @@ ${data.messaggio}
         <tr>
           <td style="padding: 8px 0; font-size: 13px; font-weight: 600; color: #94a3b8;">Telefono:</td>
           <td style="padding: 8px 0; font-size: 14px; color: #ffffff;">${safeTelefono ? `<a href="tel:${safeTelefono}" style="color: #ffffff; text-decoration: none;">${safeTelefono}</a>` : '<em style="color: #64748b;">Non specificato</em>'}</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px 0; font-size: 13px; font-weight: 600; color: #94a3b8;">Corso di interesse:</td>
-          <td style="padding: 8px 0; font-size: 14px; font-weight: 600; color: #fb7185;">${safeCourse}</td>
         </tr>
       </table>
 
