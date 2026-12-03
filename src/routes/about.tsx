@@ -147,7 +147,7 @@ function AboutPage() {
       {/* Story & Vision */}
       <section className="grain-fade py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-5">
-          <div className="grid gap-12 lg:grid-cols-2 lg:items-start">
+          <div className="grid items-start gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
             <div>
               <span className="text-xs font-semibold tracking-[0.3em] text-primary uppercase">
                 La nostra storia
@@ -217,7 +217,7 @@ function AboutPage() {
                 </p>
               </div>
 
-              <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 border-t border-border pt-8">
+              <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 lg:grid-cols-4 gap-4 border-t border-border pt-8">
                 <div>
                   <p className="display-title text-3xl sm:text-4xl text-primary">500+</p>
                   <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">
@@ -245,7 +245,7 @@ function AboutPage() {
               </div>
             </div>
 
-            <div className="relative lg:sticky lg:top-28">
+            <div className="relative mx-auto w-full max-w-sm md:sticky md:top-28">
               <div className="overflow-hidden rounded-2xl border border-border bg-card">
                 <img
                   src={marcostra}
