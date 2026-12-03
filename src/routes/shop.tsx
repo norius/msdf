@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Sparkles, ShieldCheck, MapPin, Info } from "lucide-react";
+import { Shirt, ShieldCheck, MapPin, Info } from "lucide-react";
 import felpaImg from "@/assets/felpa.jpeg";
 import magliettaImg from "@/assets/maglietta.jpeg";
 import pantaloneImg from "@/assets/pantalone.jpeg";
@@ -198,7 +198,7 @@ function ShopPage() {
             <span>Informazioni e disponibilità presso la <strong>Direzione MSDF</strong> a Rho</span>
           </div>
           <div className="flex items-center gap-2 text-foreground/90">
-            <Sparkles className="h-4 w-4 text-primary shrink-0" />
+            <Shirt aria-hidden="true" className="h-4 w-4 text-primary shrink-0" />
             <span>Tessuti premium 100% cotone pesante e dettagli curati</span>
           </div>
           <div className="flex items-center gap-2 text-foreground/90">

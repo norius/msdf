@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useCallback, useEffect } from "react";
 import {
-  Sparkles,
+  Theater,
   Users,
   Award,
   Flame,
@@ -375,7 +375,7 @@ function AboutPage() {
             </div>
 
             <div className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary/60">
-              <Sparkles className="h-8 w-8 text-primary" />
+              <Theater aria-hidden="true" className="h-8 w-8 text-primary" />
               <h3 className="display-title text-2xl mt-4">Palco & Opportunità</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Showcase, contest, videoclip ed eventi dal vivo: percorsi reali che collegano

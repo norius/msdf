@@ -1,4 +1,4 @@
-import { Play, ExternalLink, Youtube, Sparkles } from "lucide-react";
+import { Play, ExternalLink, Youtube, Bell } from "lucide-react";
 import { useState } from "react";
 import type { YouTubeVideo } from "@/lib/youtube";
 import { YOUTUBE_CHANNEL_URL } from "@/lib/youtube";
@@ -167,7 +167,7 @@ export function YouTubeSection({ videos }: YouTubeSectionProps) {
         <div className="mt-12 rounded-2xl border border-border/80 bg-gradient-to-r from-card via-card/90 to-card p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4 text-center sm:text-left">
             <div className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary border border-primary/20">
-              <Sparkles className="h-6 w-6 text-primary" />
+              <Bell aria-hidden="true" className="h-6 w-6 text-primary" />
             </div>
             <div>
               <p className="text-sm sm:text-base font-bold text-foreground">

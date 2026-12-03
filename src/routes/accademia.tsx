@@ -9,7 +9,12 @@ import {
   ArrowLeft,
   CheckCircle2,
   GraduationCap,
-  Sparkles,
+  Footprints,
+  AudioLines,
+  Theater,
+  Layers,
+  Fingerprint,
+  BriefcaseBusiness,
   Flame,
   Trophy,
   Award,
@@ -231,26 +236,32 @@ function Accademia() {
               {[
                 {
                   title: "Tecnica",
+                  icon: Footprints,
                   desc: "Rigore posturale, isolazioni e controllo anatomico impeccabile.",
                 },
                 {
                   title: "Musicalità",
+                  icon: AudioLines,
                   desc: "Comprensione ritmica profonda, timing e dinamiche espressive.",
                 },
                 {
                   title: "Presenza Scenica",
+                  icon: Theater,
                   desc: "Carisma, proiezione e dominio dello spazio teatrale e televisivo.",
                 },
                 {
                   title: "Versatilità",
+                  icon: Layers,
                   desc: "Padronanza trasversale dall'Urban alle radici classiche e modern.",
                 },
                 {
                   title: "Personalità Artistica",
+                  icon: Fingerprint,
                   desc: "Identità unica, capacità di improvvisazione e freestyle.",
                 },
                 {
                   title: "Professionalità",
+                  icon: BriefcaseBusiness,
                   desc: "Etica del lavoro, gestione del set, casting e contrattualistica.",
                 },
               ].map((pillar) => (
@@ -258,7 +269,7 @@ function Accademia() {
                   key={pillar.title}
                   className="rounded-xl border border-border bg-card p-5 hover:border-primary/50 transition-colors"
                 >
-                  <Sparkles className="h-5 w-5 text-primary" />
+                  <pillar.icon aria-hidden="true" className="h-5 w-5 text-primary" />
                   <h3 className="display-title text-xl mt-3">{pillar.title}</h3>
                   <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
                     {pillar.desc}
